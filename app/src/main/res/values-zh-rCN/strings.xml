@@ -757,4 +757,47 @@
     <string name="deskconnect_pairing_progress">正在配对…</string>
     <string name="deskconnect_ping_sent">已向 %1$s 发送 Ping</string>
     <string name="toast_install_error">安装出错：%1$s</string>
+
+    <!-- Background provider metadata -->
+    <string name="bg_provider_selected_format">已选用 %1$s</string>
+
+    <!-- Music sources -->
+    <string name="music_plugin_external_desc">外部音乐来源</string>
+    <string name="media_player_fallback">媒体播放器</string>
+    <string name="unknown_artist">未知艺术家</string>
+
+    <!-- Fonts -->
+    <string name="font_add_new">添加新字体</string>
+    <string name="font_axis_slant">倾斜</string>
+    <string name="font_axis_italic">斜体</string>
+    <string name="font_axis_optical_size">光学尺寸</string>
+    <string name="font_axis_grade">浓淡</string>
+    <string name="font_axis_casual">随性度</string>
+    <string name="font_axis_monospace">等宽</string>
+    <string name="invalid_format">格式无效</string>
+
+    <!-- Weather -->
+    <string name="uv_low">低</string>
+    <string name="uv_moderate">中等</string>
+    <string name="uv_high">偏高</string>
+    <string name="uv_very_high">很高</string>
+    <string name="uv_extreme">极高</string>
+
+    <!-- DeskConnect -->
+    <string name="deskconnect_send_ping">发送 Ping</string>
+
+    <!-- Performance overlay -->
+    <string name="perf_render">渲染</string>
+    <string name="perf_est_gpu">GPU 估算</string>
+    <string name="perf_app_cpu">应用 CPU</string>
+
+    <!-- Date style previews -->
+    <string name="date_preview_single_line">周一，10月4日</string>
+    <string name="date_preview_weekday">周一</string>
+    <string name="date_preview_month_day">10月4日</string>
+    <string name="date_preview_hero_day">04</string>
+    <string name="date_preview_hero_weekday">周一</string>
+    <string name="date_preview_hero_month">10月</string>
+    <string name="date_preview_badge_month">10月</string>
+    <string name="date_preview_badge_day">4</string>
 </resources>

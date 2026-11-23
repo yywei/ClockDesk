@@ -105,7 +105,7 @@ object WeatherDialog {
             conditionText.text = getWeatherConditionDescription(targetContext, code)
 
             windValue.text = if (wind != null) String.format(Locale.US, "%.1f %s", wind, windSuffix) else "--"
-            uvValue.text = if (uv != null) String.format(Locale.US, "%.1f (%s)", uv, getUvIndexDescription(uv)) else "--"
+            uvValue.text = if (uv != null) String.format(Locale.US, "%.1f (%s)", uv, getUvIndexDescription(targetContext, uv)) else "--"
             precipValue.text = if (precip != null) String.format(Locale.US, "%.1f %s", precip, precipSuffix) else "0.0 $precipSuffix"
             cloudsValue.text = if (clouds != null) "$clouds%" else "--"
             visibilityValue.text = if (visibility != null) {

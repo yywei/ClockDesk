@@ -192,7 +192,7 @@ class MusicSourcesFragment : Fragment() {
             if (map.containsKey(packageName)) continue
 
             var displayName = serviceInfo.loadLabel(pm).toString()
-            var description = "External Music Provider"
+            var description = getString(R.string.music_plugin_external_desc)
             var settingsActivity: String? = null
 
             val metaData = serviceInfo.metaData

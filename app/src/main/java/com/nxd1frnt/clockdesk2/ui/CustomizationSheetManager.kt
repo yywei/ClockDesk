@@ -456,10 +456,18 @@ class CustomizationSheetManager(
     }
 
     private fun getAxisDisplayName(tag: String): String {
+        val context = sideSheetView.context
         return when (tag) {
-            "wght" -> "Weight"; "wdth" -> "Width"; "slnt" -> "Slant"; "ital" -> "Italic"
-            "opsz" -> "Optical Size"; "ROND" -> "Roundness"; "GRAD" -> "Grade"
-            "CASL" -> "Casual"; "MONO" -> "Monospace"; else -> tag
+            "wght" -> context.getString(R.string.variable_properties_weight)
+            "wdth" -> context.getString(R.string.variable_properties_width)
+            "slnt" -> context.getString(R.string.font_axis_slant)
+            "ital" -> context.getString(R.string.font_axis_italic)
+            "opsz" -> context.getString(R.string.font_axis_optical_size)
+            "ROND" -> context.getString(R.string.variable_properties_roundness)
+            "GRAD" -> context.getString(R.string.font_axis_grade)
+            "CASL" -> context.getString(R.string.font_axis_casual)
+            "MONO" -> context.getString(R.string.font_axis_monospace)
+            else -> tag
         }
     }
 
@@ -837,7 +845,7 @@ class CustomizationSheetManager(
                         clockManager.updateTimeText()
                         applyRealTimeFocusUpdate(false)
                     } catch (e: Exception) {
-                        bsTimeCustomInputLayout.error = "Invalid format"
+                        bsTimeCustomInputLayout.error = sideSheetView.context.getString(R.string.invalid_format)
                     }
                 }
             }
@@ -882,7 +890,7 @@ class CustomizationSheetManager(
                         (widgetManager?.getControllerForView(view) as? DateDesktopWidget)?.updateDate(clockManager.getCurrentTime())
                         applyRealTimeFocusUpdate(false)
                     } catch (e: Exception) {
-                        bsDateCustomInputLayout.error = "Invalid format"
+                        bsDateCustomInputLayout.error = sideSheetView.context.getString(R.string.invalid_format)
                     }
                 }
             }

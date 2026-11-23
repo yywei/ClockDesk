@@ -21,6 +21,8 @@ import com.google.android.material.slider.Slider
 import com.nxd1frnt.clockdesk2.R
 import com.nxd1frnt.clockdesk2.background.BackgroundManager
 import com.nxd1frnt.clockdesk2.background.BackgroundsAdapter
+import com.nxd1frnt.clockdesk2.background.provider.localizedDescription
+import com.nxd1frnt.clockdesk2.background.provider.localizedDisplayName
 import com.nxd1frnt.clockdesk2.daytimegetter.DayTimeGetter
 import android.util.TypedValue
 import com.nxd1frnt.clockdesk2.ui.view.DynamicBackgroundView
@@ -224,8 +226,8 @@ class BackgroundSheetManager(
                     if (plugin != null) {
                         val context = UiMonetThemeManager.wrapContext(floatingMenuView.context)
                         val builder = MaterialAlertDialogBuilder(context)
-                            .setTitle(plugin.displayName)
-                            .setMessage(plugin.description)
+                            .setTitle(plugin.localizedDisplayName(context))
+                            .setMessage(plugin.localizedDescription(context))
                             .setPositiveButton(context.getString(android.R.string.ok)) { d, _ -> d.dismiss() }
                         if (!plugin.settingsActivity.isNullOrEmpty()) {
                             builder.setNeutralButton(R.string.settings_title) { d, _ ->

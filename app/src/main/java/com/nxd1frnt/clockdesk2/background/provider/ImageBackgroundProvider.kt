@@ -15,6 +15,8 @@ class ImageBackgroundProvider : IBackgroundProvider {
     override val id: String = ID
     override val displayName: String = "Custom Photos"
     override val description: String = "Photos from your gallery"
+    override val displayNameRes: Int = R.string.background_provider_image
+    override val descriptionRes: Int = R.string.background_provider_image_desc
     override val iconResId: Int = R.drawable.baseline_add_photo_alternate_24
 
     override val capabilities: ProviderCapabilities = ProviderCapabilities(

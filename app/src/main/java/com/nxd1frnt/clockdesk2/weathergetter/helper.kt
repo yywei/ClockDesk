@@ -1,6 +1,7 @@
 package com.nxd1frnt.clockdesk2.weathergetter
 
 import com.nxd1frnt.clockdesk2.R
+import android.content.Context
 
 fun celsiusToFahrenheit(celsius: Double): Double {
     return celsius * 9 / 5 + 32
@@ -45,12 +46,12 @@ fun getWeatherConditionDescription(context: android.content.Context, weatherCode
     }
 }
 
-fun getUvIndexDescription(uv: Double): String {
+fun getUvIndexDescription(context: Context, uv: Double): String {
     return when {
-        uv < 3.0 -> "Low"
-        uv < 6.0 -> "Moderate"
-        uv < 8.0 -> "High"
-        uv < 11.0 -> "Very High"
-        else -> "Extreme"
+        uv < 3.0 -> context.getString(R.string.uv_low)
+        uv < 6.0 -> context.getString(R.string.uv_moderate)
+        uv < 8.0 -> context.getString(R.string.uv_high)
+        uv < 11.0 -> context.getString(R.string.uv_very_high)
+        else -> context.getString(R.string.uv_extreme)
     }
 }

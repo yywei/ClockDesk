@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap
 class KdeConnectMusicPlugin(private val context: Context) : IMusicPlugin {
     override val id = "deskconnect_mpris"
     override val displayName = "DeskConnect"
-    override val description = "Streams playback metadata & controls from paired phone or PC"
+    override val description = context.getString(com.nxd1frnt.clockdesk2.R.string.deskconnect_plugin_description)
     override val settingsFragmentClass: Class<out androidx.fragment.app.Fragment>? = null
 
     private var callback: ((PluginState) -> Unit)? = null

@@ -251,7 +251,7 @@ class DeskConnectSettingsFragment : Fragment() {
 
                     val dialog = MaterialAlertDialogBuilder(requireContext())
                         .setTitle(dialogTitle)
-                        .setItems(arrayOf("Send Ping", "Unpair")) { _, which ->
+                        .setItems(arrayOf(getString(R.string.deskconnect_send_ping), getString(R.string.deskconnect_unpair))) { _, which ->
                             when (which) {
                                 0 -> {
                                     deskConnectManager.sendPing(dev.deviceId)

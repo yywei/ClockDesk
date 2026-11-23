@@ -744,7 +744,7 @@ class DeskConnectManager private constructor(private val context: Context) {
                 }
 
                 if (body.has("player")) {
-                    val player = body.optString("player", "Media Player")
+                    val player = body.optString("player", context.getString(com.nxd1frnt.clockdesk2.R.string.media_player_fallback))
                     val rawTitle = if (body.has("title")) body.optString("title").trim() else null
                     val rawArtist = if (body.has("artist")) body.optString("artist").trim() else null
                     val nowPlaying = if (body.has("nowPlaying")) body.optString("nowPlaying").trim() else null

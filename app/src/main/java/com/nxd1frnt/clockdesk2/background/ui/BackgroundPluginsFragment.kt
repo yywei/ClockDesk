@@ -23,6 +23,8 @@ import com.nxd1frnt.clockdesk2.background.provider.BackgroundProviderManager
 import com.nxd1frnt.clockdesk2.background.provider.ExternalBackgroundPlugin
 import com.nxd1frnt.clockdesk2.background.provider.IBackgroundProvider
 import com.nxd1frnt.clockdesk2.background.provider.SolidColorBackgroundProvider
+import com.nxd1frnt.clockdesk2.background.provider.localizedDescription
+import com.nxd1frnt.clockdesk2.background.provider.localizedDisplayName
 import com.nxd1frnt.clockdesk2.ui.dialog.SolidColorPickerDialog
 import com.nxd1frnt.clockdesk2.utils.UiMonetThemeManager
 
@@ -71,7 +73,7 @@ class BackgroundPluginsFragment : Fragment() {
                 adapter.setActiveId(provider.id)
                 Toast.makeText(
                     requireContext(),
-                    "${provider.displayName} selected",
+                    getString(R.string.bg_provider_selected_format, provider.localizedDisplayName(requireContext())),
                     Toast.LENGTH_SHORT
                 ).show()
             },
@@ -128,8 +130,8 @@ class BackgroundPluginsFragment : Fragment() {
             val isActive = provider.id == activeId
             val palette = UiMonetThemeManager.getPalette(holder.itemView.context)
 
-            holder.title.text = provider.displayName
-            holder.desc.text = provider.description
+            holder.title.text = provider.localizedDisplayName(context)
+            holder.desc.text = provider.localizedDescription(context)
 
             if (provider.id == SolidColorBackgroundProvider.ID) {
                 val color = SolidColorBackgroundProvider().getColor(context)

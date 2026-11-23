@@ -14,6 +14,8 @@ class DynamicGradientBackgroundProvider : IBackgroundProvider {
     override val id: String = ID
     override val displayName: String = "Dynamic Gradient"
     override val description: String = "Sun-based day/night gradient"
+    override val displayNameRes: Int = R.string.background_provider_gradient
+    override val descriptionRes: Int = R.string.background_provider_gradient_desc
     override val iconResId: Int = R.drawable.ic_sun_clock_outline
 
     override val capabilities: ProviderCapabilities = ProviderCapabilities(

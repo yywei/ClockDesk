@@ -7,6 +7,7 @@ import android.util.AttributeSet
 import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.nxd1frnt.clockdesk2.R
 import com.nxd1frnt.clockdesk2.utils.PerformanceTracker
 
 class PerformanceOverlayView @JvmOverloads constructor(
@@ -39,9 +40,9 @@ class PerformanceOverlayView @JvmOverloads constructor(
 
         // Add layout elements
         fpsValText = createMetricRow("FPS", "0")
-        renderValText = createMetricRow("Render", "0.0 ms")
-        gpuValText = createMetricRow("Est. GPU", "0%")
-        cpuValText = createMetricRow("App CPU", "0%")
+        renderValText = createMetricRow(context.getString(R.string.perf_render), "0.0 ms")
+        gpuValText = createMetricRow(context.getString(R.string.perf_est_gpu), "0%")
+        cpuValText = createMetricRow(context.getString(R.string.perf_app_cpu), "0%")
     }
 
     private fun createMetricRow(label: String, initialVal: String): TextView {

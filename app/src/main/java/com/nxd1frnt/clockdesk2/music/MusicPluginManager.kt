@@ -188,7 +188,7 @@ class MusicPluginManager(
                     if (plugins.containsKey(packageName)) continue
 
                     var displayName = serviceInfo.loadLabel(pm).toString()
-                    var description = "External Music Provider"
+                    var description = context.getString(com.nxd1frnt.clockdesk2.R.string.music_plugin_external_desc)
 
                     val metaData = serviceInfo.metaData
                     if (metaData != null && metaData.containsKey(ExternalPluginContract.META_DATA_PLUGIN_INFO)) {

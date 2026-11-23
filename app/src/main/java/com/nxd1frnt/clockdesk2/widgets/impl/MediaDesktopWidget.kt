@@ -397,12 +397,12 @@ class MediaDesktopWidget(
 
         // 2. Compact Card
         updateTextIfChanged(compactTitleText, track.title.ifEmpty { trackInfoText })
-        updateTextIfChanged(compactArtistText, track.artist.ifEmpty { "Unknown Artist" })
+        updateTextIfChanged(compactArtistText, track.artist.ifEmpty { host.hostContext.getString(R.string.unknown_artist) })
         loadArtwork(track, compactCoverArt)
 
         // 3. Expanded Player
         updateTextIfChanged(expandedTitleText, track.title.ifEmpty { trackInfoText })
-        updateTextIfChanged(expandedArtistText, track.artist.ifEmpty { "Unknown Artist" })
+        updateTextIfChanged(expandedArtistText, track.artist.ifEmpty { host.hostContext.getString(R.string.unknown_artist) })
         loadArtwork(track, expandedCoverArt)
 
         val playPauseRes = if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play_arrow

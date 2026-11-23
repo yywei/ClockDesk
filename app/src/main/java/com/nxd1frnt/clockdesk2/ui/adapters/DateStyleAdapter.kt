@@ -91,8 +91,8 @@ class DateStyleAdapter(
             }
             DateStyle.TWO_LINE -> {
                 holder.twoLineContainer.visibility = View.VISIBLE
-                holder.previewTop.text = style.previewTop
-                holder.previewBottom.text = style.previewBottom
+                holder.previewTop.text = context.getString(style.previewTopRes)
+                holder.previewBottom.text = if (style.previewBottomRes != 0) context.getString(style.previewBottomRes) else ""
                 holder.previewTop.setTextColor(textColor)
                 holder.previewBottom.setTextColor(textColor)
                 holder.previewTop.typeface = boldTypeface
@@ -100,27 +100,27 @@ class DateStyleAdapter(
             }
             DateStyle.HERO_DAY -> {
                 holder.heroDayContainer.visibility = View.VISIBLE
-                holder.heroDayNumber.text = style.previewTop
+                holder.heroDayNumber.text = context.getString(style.previewTopRes)
                 holder.heroDayNumber.setTextColor(textColor)
                 holder.heroDayNumber.typeface = boldTypeface
 
-                holder.heroDayWeekday.text = "MON"
+                holder.heroDayWeekday.text = context.getString(R.string.date_preview_hero_weekday)
                 holder.heroDayWeekday.setTextColor(textColor)
                 holder.heroDayWeekday.typeface = boldTypeface
 
-                holder.heroDayMonth.text = "OCT"
+                holder.heroDayMonth.text = context.getString(R.string.date_preview_hero_month)
                 holder.heroDayMonth.setTextColor(textColor)
                 holder.heroDayMonth.typeface = boldTypeface
             }
             DateStyle.CHIP_PILL -> {
                 holder.chipPillPreview.visibility = View.VISIBLE
-                holder.chipPillPreview.text = style.previewTop
+                holder.chipPillPreview.text = context.getString(style.previewTopRes)
                 holder.chipPillPreview.setTextColor(textColor)
                 holder.chipPillPreview.typeface = boldTypeface
             }
             DateStyle.STANDARD -> {
                 holder.singleLinePreview.visibility = View.VISIBLE
-                holder.singleLinePreview.text = style.previewTop
+                holder.singleLinePreview.text = context.getString(style.previewTopRes)
                 holder.singleLinePreview.setTextColor(textColor)
             }
         }

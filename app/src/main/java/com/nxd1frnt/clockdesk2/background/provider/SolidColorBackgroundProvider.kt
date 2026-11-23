@@ -19,6 +19,8 @@ class SolidColorBackgroundProvider : IBackgroundProvider {
     override val id: String = ID
     override val displayName: String = "Solid Color"
     override val description: String = "AMOLED Black or custom color"
+    override val displayNameRes: Int = R.string.background_provider_solid_color
+    override val descriptionRes: Int = R.string.background_provider_solid_color_desc
     override val iconResId: Int = R.drawable.ic_palette_swatch
 
     override val capabilities: ProviderCapabilities = ProviderCapabilities(

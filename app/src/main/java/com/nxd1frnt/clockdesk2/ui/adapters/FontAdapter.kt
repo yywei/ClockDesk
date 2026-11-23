@@ -68,7 +68,11 @@ class FontAdapter(
 
         if (isSelected && item !is FontItem.AddNew) {
             holder.fontName.visibility = View.VISIBLE
-            holder.fontName.text = item.name
+            holder.fontName.text = if (item is FontItem.AddNew) {
+                holder.itemView.context.getString(R.string.font_add_new)
+            } else {
+                item.name
+            }
             holder.fontName.isSelected = true
         } else {
             holder.fontName.visibility = View.GONE

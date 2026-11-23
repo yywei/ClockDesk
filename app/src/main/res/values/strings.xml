@@ -783,4 +783,47 @@
     <string name="deskconnect_pairing_progress">Pairing…</string>
     <string name="deskconnect_ping_sent">Ping sent to %1$s</string>
     <string name="toast_install_error">Install error: %1$s</string>
+
+    <!-- Background provider metadata -->
+    <string name="bg_provider_selected_format">%1$s selected</string>
+
+    <!-- Music sources -->
+    <string name="music_plugin_external_desc">External Music Provider</string>
+    <string name="media_player_fallback">Media Player</string>
+    <string name="unknown_artist">Unknown Artist</string>
+
+    <!-- Fonts -->
+    <string name="font_add_new">Add New</string>
+    <string name="font_axis_slant">Slant</string>
+    <string name="font_axis_italic">Italic</string>
+    <string name="font_axis_optical_size">Optical Size</string>
+    <string name="font_axis_grade">Grade</string>
+    <string name="font_axis_casual">Casual</string>
+    <string name="font_axis_monospace">Monospace</string>
+    <string name="invalid_format">Invalid format</string>
+
+    <!-- Weather -->
+    <string name="uv_low">Low</string>
+    <string name="uv_moderate">Moderate</string>
+    <string name="uv_high">High</string>
+    <string name="uv_very_high">Very High</string>
+    <string name="uv_extreme">Extreme</string>
+
+    <!-- DeskConnect -->
+    <string name="deskconnect_send_ping">Send Ping</string>
+
+    <!-- Performance overlay -->
+    <string name="perf_render">Render</string>
+    <string name="perf_est_gpu">Est. GPU</string>
+    <string name="perf_app_cpu">App CPU</string>
+
+    <!-- Date style previews -->
+    <string name="date_preview_single_line">Mon, Oct 4</string>
+    <string name="date_preview_weekday">Mon</string>
+    <string name="date_preview_month_day">Oct 4</string>
+    <string name="date_preview_hero_day">04</string>
+    <string name="date_preview_hero_weekday">MON</string>
+    <string name="date_preview_hero_month">OCT</string>
+    <string name="date_preview_badge_month">OCT</string>
+    <string name="date_preview_badge_day">4</string>
 </resources>
