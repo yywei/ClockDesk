@@ -770,4 +770,17 @@
     <string name="background_plugins_title">Background Plugins</string>
     <string name="manage_background_plugins">Manage Background plugins</string>
     <string name="manage_background_plugins_summary">Configure and choose background sources</string>
+
+    <!-- Strings extracted for localization -->
+    <string name="crash_logs_title">System Diagnostics &amp; Crash Log</string>
+    <string name="weather_cycle_label">Cycle</string>
+    <string name="preview_sample_time">12:45</string>
+    <string name="preview_sample_date">Sunday, Oct 11</string>
+    <string name="toast_widget_overlap">Cannot place here - overlaps another widget</string>
+    <string name="toast_enable_free_mode">Enable Free Mode to drag widgets</string>
+    <string name="toast_disable_free_mode_first">Cannot reorder free-moving widget. Disable free mode first.</string>
+    <string name="toast_cannot_open_settings">Cannot open settings</string>
+    <string name="deskconnect_pairing_progress">Pairing…</string>
+    <string name="deskconnect_ping_sent">Ping sent to %1$s</string>
+    <string name="toast_install_error">Install error: %1$s</string>
 </resources>

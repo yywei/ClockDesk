@@ -729,7 +729,7 @@ class WidgetMover(
     private fun handleDragEnd(view: View) {
         if (isCollisionCheckEnabled && checkCollision(view)) {
             Logger.d("WidgetMover"){"Collision detected, reverting position"}
-            Toast.makeText(context, "Cannot place here - overlaps another widget", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_widget_overlap), Toast.LENGTH_SHORT).show()
             restoreOrderAndPositions()
         } else {
             Logger.d("WidgetMover"){"Drag ended, saving position"}
@@ -740,7 +740,7 @@ class WidgetMover(
     private fun showFreeModeHint() {
         val currentTime = System.currentTimeMillis()
         if (currentTime - lastToastTime > 3000) {
-            Toast.makeText(context, "Enable Free Mode to drag widgets", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_enable_free_mode), Toast.LENGTH_SHORT).show()
             lastToastTime = currentTime
         }
     }
@@ -879,7 +879,7 @@ class WidgetMover(
 
         // Якщо віджет у вільному режимі, він не може бути переміщений в стеку
         if (isFreeMovementEnabled(activeView)) {
-            Toast.makeText(context, "Cannot reorder free-moving widget. Disable free mode first.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_disable_free_mode_first), Toast.LENGTH_SHORT).show()
             return
         }
 

@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Simplified Chinese (zh-CN) translation for ClockDesk -->
+    <string name="app_name">ClockDesk</string>
+    <string name="settings_button">设置</string>
+    <string name="demo_button">演示</string>
+    <string name="settings_title">设置</string>
+    <string name="use_manual_coordinates">使用手动坐标</string>
+    <string name="latitude_label">纬度</string>
+    <string name="latitude_hint">例如 36.72016</string>
+    <string name="longitude_label">经度</string>
+    <string name="longitude_hint">例如 -4.42034</string>
+    <string name="save_button">保存</string>
+    <string name="invalid_coordinates">坐标无效。纬度需在 -90 到 90 之间，经度需在 -180 到 180 之间。</string>
+    <string name="edit_mode_enabled">已进入编辑模式</string>
+    <string name="edit_mode_disabled">已退出编辑模式</string>
+    <string name="font_changed">字体已更改</string>
+    <string name="demo_mode_enabled">已开启演示模式</string>
+    <string name="demo_mode_disabled">已关闭演示模式</string>
+    <string name="font_size">字号</string>
+    <string name="transparency">透明度</string>
+    <string name="cancel">取消</string>
+    <string name="close">关闭</string>
+    <string name="apply">应用</string>
+    <string name="customize_time">自定义时间</string>
+    <string name="customize_date">自定义日期</string>
+    <string name="frosted_glass_toggle">毛玻璃效果</string>
+    <string name="night_shift">夜间模式</string>
+    <string name="alignment">对齐方式</string>
+    <string name="align_left">左对齐</string>
+    <string name="align_center">居中</string>
+    <string name="align_right">右对齐</string>
+    <!-- New strings for format options -->
+    <string name="time_format">时间格式</string>
+    <string name="time_24">24 小时制</string>
+    <string name="time_12">12 小时制</string>
+    <string name="date_format">日期格式</string>
+
+    <!-- Clock Widget Styles -->
+    <string name="clock_style">时钟样式</string>
+    <string name="clock_style_standard">标准</string>
+    <string name="clock_style_two_line">双行堆叠</string>
+    <string name="clock_style_two_line_bold">双行粗体</string>
+    <string name="clock_style_two_line_outline">双行描边</string>
+    <string name="clock_style_analog">指针表盘</string>
+    <string name="clock_style_analog_minimal">简约指针</string>
+
+    <!-- Date Widget Styles -->
+    <string name="date_style">日期样式</string>
+    <string name="date_style_standard">标准</string>
+    <string name="date_style_two_line">双行堆叠</string>
+    <string name="date_style_calendar_badge">日历徽章</string>
+    <string name="date_style_hero_day">大号日期</string>
+    <string name="date_style_chip_pill">胶囊标签</string>
+
+    <!-- Media Widget Styles -->
+    <string name="media_style">正在播放样式</string>
+    <string name="media_style_minimal_ticker">极简滚动</string>
+    <string name="media_style_compact_card">紧凑卡片</string>
+    <string name="media_style_expanded_player">完整播放器</string>
+    <string name="action_previous">上一首</string>
+    <string name="action_play_pause">播放 / 暂停</string>
+    <string name="action_next">下一首</string>
+
+    <!-- New strings for background selection -->
+    <string name="choose_background">选择背景</string>
+    <string name="clear_background">清除背景</string>
+    <string name="background_saved_toast">背景已保存</string>
+    <string name="clear_background_toast">背景已清除</string>
+    <string name="no_background_to_clear">没有可清除的自定义背景</string>
+    <string name="failed_to_load_background">背景图片加载失败</string>
+    <string name="backgrounds_title">背景</string>
+    <string name="blur_background">模糊背景</string>
+    <string name="default_size_value">48sp</string>
+    <string name="thumbnail_desc">背景缩略图</string>
+    <string name="background_image">背景图片</string>
+    <string name="blur_intensity">模糊强度</string>
+    <string name="blur_applying_message">正在应用模糊，请稍候几秒</string>
+    <string name="loading_background_message">正在加载背景，请稍候</string>
+    <string name="edit_customization">自定义背景</string>
+    <string name="dimming_intensity">变暗强度</string>
+    <string name="dim_background">背景变暗</string>
+    <string name="dim_toggle">背景变暗</string>
+    <string name="dimming_off">关闭</string>
+    <string name="dimming_continuous">静态</string>
+    <string name="dimming_dynamic">动态</string>
+    <string name="background_zoom">背景缩放</string>
+    <string name="customize_now_playing">自定义“正在播放”组件</string>
+    <string name="applying_blur">正在应用模糊…\n这可能需要几秒钟…</string>
+    <string name="onboarding_welcome_title">欢迎使用 ClockDesk</string>
+    <string name="onboarding_welcome_desc">把闲置的手机或平板变成时尚又实用的床头或桌面时钟。</string>
+    <string name="onboarding_customization_title">打造专属桌面</string>
+    <string name="onboarding_customization_desc">长按任意位置即可进入编辑模式。可自定义字体排版、设置动态背景图片与颜色，并摆放模块化信息标签。</string>
+    <string name="onboarding_widgets_title">组件与音乐同步</string>
+    <string name="onboarding_widgets_desc">实时显示媒体播放器的专辑封面，并添加电量、更新、背景处理进度等模块化信息标签。</string>
+    <string name="onboarding_deskconnect_title">保持互联</string>
+    <string name="onboarding_deskconnect_desc">通过 DeskConnect 无线连接手机或电脑，直接在桌面上查看设备电量、同步通知和来电提醒。</string>
+    <string name="onboarding_weather_title">动态环境</string>
+    <string name="onboarding_weather_desc">享受动画雨、雪、雾效果，以及随当地日出日落自然变化的色彩渐变。</string>
+    <string name="onboarding_permission_title">准备开始？</string>
+    <string name="onboarding_permission_desc">为同步实时天气并准确计算日出日落时间，ClockDesk 需要位置权限。你也可以稍后在设置中手动填写坐标。</string>
+    <string name="onboarding_grant_btn">授予定位权限</string>
+    <string name="onboarding_permission_granted">已授予权限</string>
+    <string name="onboarding_next_btn">下一步</string>
+    <string name="onboarding_back_btn">上一步</string>
+    <string name="back">返回</string>
+    <string name="onboarding_finish_btn">开始使用</string>
+    <string name="onboarding_skip_btn">跳过</string>
+    <string name="onboarding_try_guide_btn">教我操作</string>
+    <string name="tutorial_text_2">长按屏幕任意位置进入编辑模式…</string>
+    <string name="tutorial_text_3">然后点击任意组件进行自定义。</string>
+    <string name="tutorial_text_4">好了！你已经掌握基本操作，点击任意位置继续。</string>
+    <string name="automatic_color">自动文字颜色</string>
+    <string name="location_permission_title">需要位置权限</string>
+    <string name="location_permission_message">ClockDesk 需要获取你的位置，用于获取天气和日出日落时间（用于动态渐变背景和夜间模式）。\n你可以授予以下权限，也可以在设置中手动填写坐标。</string>
+    <string name="location_permission_grant">授予权限</string>
+    <string name="location_permission_manual">手动输入</string>
+    <string name="size_value_format">%dsp</string>
+    <string name="image_picker_error">无法打开图片选择器</string>
+
+    <!-- Preference Strings -->
+    <string name="sun_sunrise_api_settings">日出日落接口设置</string>
+    <string name="location_mode_title">定位方式</string>
+    <string name="location_mode_summary">选择天气和日出日落功能的定位方式</string>
+    <string name="location_mode_auto">自动（GPS/网络）</string>
+    <string name="location_mode_city">手动输入城市名</string>
+    <string name="location_mode_coords">手动输入坐标</string>
+    <string name="location_city_name_title">城市名称</string>
+    <string name="location_city_name_summary">输入城市名称（例如 北京）</string>
+    <string name="location_city_name_dialog_title">输入城市名称</string>
+    <string name="city_resolved_format">已定位城市：%1$s（纬度：%2$.4f，经度：%3$.4f）</string>
+    <string name="city_resolve_error_format">城市解析失败：%1$s</string>
+    <string name="use_manual_coordinates_summary">开启后可手动输入纬度和经度</string>
+    <string name="enter_latitude">输入纬度</string>
+    <string name="longitude">经度</string>
+    <string name="enter_longitude">输入经度</string>
+    <string name="last_fm_api_settings">Last.fm 接口设置</string>
+    <string name="enable_last_fm_integration">启用 Last.fm 集成</string>
+    <string name="enable_last_fm_integration_summary">开启后从 Last.fm 获取数据</string>
+    <string name="last_fm_api_key">Last.fm API 密钥</string>
+    <string name="enter_last_fm_api_key">输入 Last.fm API 密钥</string>
+    <string name="last_fm_username">Last.fm 用户名</string>
+    <string name="enter_last_fm_username">输入 Last.fm 用户名</string>
+    <string name="set_album_art_as_background">将专辑封面设为背景</string>
+    <string name="set_album_art_as_background_summary">播放新曲目时自动把专辑封面设为背景</string>
+    <string name="last_fm_refresh_interval">Last.fm 刷新间隔（秒）</string>
+    <string name="last_fm_refresh_interval_summary">设置 Last.fm 数据的刷新频率（秒）</string>
+    <string name="last_fm_dynamic_refresh_rate_summary">根据播放状态调整刷新频率（播放时更频繁）</string>
+    <string name="dynamic_refresh_threshold">动态刷新频率</string>
+    <string name="dynamic_refresh_threshold_summary">设置基于播放状态的刷新间隔</string>
+    <string name="performance_settings">性能与电量设置</string>
+    <string name="enable_additional_logging">启用详细日志</string>
+    <string name="enable_additional_logging_summary">记录更详细的调试信息（可能影响性能）</string>
+    <string name="dynamic_text_color">自动调整文字颜色和透明度</string>
+    <string name="automatic_battery_saver_mode_title">自动省电模式</string>
+    <string name="automatic_battery_saver_mode_summary">开启省电模式时降低资源占用</string>
+    <string name="battery_saver_trigger_title">省电模式触发电量</string>
+    <string name="battery_saver_trigger_summary">设置触发省电模式的电量百分比（%）</string>
+    <string name="battery_saver_settings_title">省电设置</string>
+    <string name="power_saver_manual_title">手动省电模式</string>
+    <string name="power_saver_sync_system_title">跟随系统省电模式</string>
+    <string name="power_saver_sync_system_summary">当系统省电模式开启时自动启用省电模式</string>
+    <string name="power_saver_rules_title">省电模式动作</string>
+    <string name="power_saver_manual_summary">手动强制开启省电模式以降低资源占用</string>
+    <string name="power_saver_disable_animations_title">关闭动画</string>
+    <string name="power_saver_disable_animations_summary">暂停动态背景效果以降低 GPU 占用</string>
+    <string name="power_saver_limit_fps_title">限制帧率</string>
+    <string name="power_saver_limit_fps_summary">省电模式下限制背景动画帧率</string>
+    <string name="power_saver_fps_limit_value_title">帧率上限</string>
+    <string name="power_saver_fps_limit_value_summary">OpenGL 动画的目标帧率（越低越省电）</string>
+    <string name="power_saver_disable_weather_title">停止天气更新</string>
+    <string name="power_saver_disable_weather_summary">停止在后台获取天气更新</string>
+    <string name="power_saver_lock_brightness_title">强制低亮度</string>
+    <string name="power_saver_lock_brightness_summary">将屏幕亮度锁定在很低的水平</string>
+    <string name="power_saver_limit_clock_title">降低时钟刷新频率</string>
+    <string name="power_saver_limit_clock_summary">每分钟更新一次时间（隐藏秒数）</string>
+    <string name="power_saver_disable_light_sensor_title">关闭光线传感器</string>
+    <string name="power_saver_disable_light_sensor_summary">停止轮询环境光传感器</string>
+    <string name="power_saver_enable_smart_pixels_title">启用智能像素</string>
+    <string name="power_saver_enable_smart_pixels_summary">启用棋盘格像素调暗图案</string>
+    <string name="power_saver_dim_background_title">调暗背景</string>
+    <string name="power_saver_dim_background_summary">大幅调暗背景图片/渐变以节省 OLED 功耗</string>
+    <string name="power_saver_dim_level_title">背景调暗程度</string>
+    <string name="power_saver_dim_level_summary">调整省电模式下的背景调暗百分比</string>
+    <string name="power_saver_brightness_level_title">屏幕亮度</string>
+    <string name="power_saver_brightness_level_summary">调整省电模式下锁定的屏幕亮度</string>
+    <string name="power_saver_trigger_rules_category">触发条件</string>
+    <string name="power_saver_display_category">显示与屏幕</string>
+    <string name="power_saver_visual_effects_category">动画与视觉</string>
+    <string name="power_saver_background_activity_category">传感器与后台</string>
+    <string name="battery_status_active">省电模式已开启</string>
+    <string name="battery_status_inactive">省电模式已关闭</string>
+    <string name="battery_status_charging">充电中（%1$d%%）</string>
+    <string name="battery_status_discharging">剩余 %1$d%%</string>
+    <string name="battery_status_full">已充满</string>
+    <string name="battery_status_reason_manual">因手动开启而生效</string>
+    <string name="battery_status_reason_system">因跟随系统省电模式而生效</string>
+    <string name="battery_status_reason_auto">因电量低于或等于 %1$d%% 而生效</string>
+    <string name="graphics_visual_effects_category">视觉效果</string>
+    <string name="graphics_optimization_category">分辨率与优化</string>
+    <string name="performance_diagnostics_category">诊断与开发者工具</string>
+    <string name="turbulence_preview_title">湍流效果预览</string>
+    <string name="turbulence_preview_summary">实时预览液态色散扭曲效果</string>
+    <string name="turbulence_preview_play">播放预览</string>
+    <string name="smart_chips_settings_title">智能标签设置</string>
+    <string name="show_battery_alert_chip">电量提醒标签</string>
+    <string name="show_battery_alert_chip_summary">低电量提醒标签</string>
+    <string name="show_companion_battery_chip">已连接设备电量</string>
+    <string name="show_companion_battery_chip_summary">配对的手机或电脑电量低时提醒</string>
+    <string name="show_device_connection_chip">设备连接状态</string>
+    <string name="show_device_connection_chip_summary">配对设备连接或断开时显示简短提示</string>
+    <string name="device_connected_notice">%1$s 已连接</string>
+    <string name="device_disconnected_notice">%1$s 已断开</string>
+    <string name="battery_low">电量低</string>
+    <string name="battery_saver_on">省电中</string>
+    <string name="battery_alert_settings_title">电量提醒设置</string>
+    <string name="battery_alert_behavior_category">显示条件</string>
+    <string name="battery_alert_show_charging_title">充电时显示</string>
+    <string name="battery_alert_show_charging_summary">设备接入电源并充电时显示标签</string>
+    <string name="battery_alert_show_full_title">充满时显示</string>
+    <string name="battery_alert_show_full_summary">电池充满（100%）时显示标签</string>
+    <string name="battery_alert_show_saver_title">应用省电模式开启时显示</string>
+    <string name="battery_alert_show_saver_summary">手动开启应用省电模式时显示标签</string>
+    <string name="battery_alert_show_low_title">显示低电量提醒</string>
+    <string name="battery_alert_show_low_summary">电量低于阈值时显示标签</string>
+    <string name="battery_alert_low_threshold_title">低电量阈值</string>
+    <string name="battery_alert_low_threshold_summary">触发低电量提醒的电量百分比</string>
+    <string name="snap_to_grid">对齐网格</string>
+    <string name="vertical_alignment">垂直对齐</string>
+    <string name="horizontal_alignment">水平对齐</string>
+    <string name="layer_order">图层顺序</string>
+    <string name="alignment_top">顶部</string>
+    <string name="align_top">顶部</string>
+    <string name="align_bottom">底部</string>
+    <string name="widget_order_up">上移</string>
+    <string name="widget_order_down">下移</string>
+    <string name="free_mode_switch">自由拖动（测试版）</string>
+    <string name="enable_advanced_graphics">启用高级图形</string>
+    <string name="enable_advanced_graphics_summary">启用高级图形特性（在部分设备上可能影响性能）</string>
+    <string name="graphics_enable_transitions_title">平滑过渡</string>
+    <string name="graphics_enable_transitions_summary">更新背景图片时播放缩放与淡入淡出动画</string>
+    <string name="graphics_enable_turbulence_title">湍流噪点效果</string>
+    <string name="graphics_enable_turbulence_summary">主题切换时播放液态色散湍流扭曲动画</string>
+    <string name="graphics_turbulence_grid_title">湍流网格缩放</string>
+    <string name="graphics_turbulence_grid_summary">调整色散湍流液态扭曲噪点的缩放</string>
+    <string name="graphics_turbulence_speed_title">湍流动画速度</string>
+    <string name="graphics_turbulence_speed_summary">调整色散湍流过渡的移动速度</string>
+    <string name="graphics_turbulence_music_continuous_title">音乐持续湍流</string>
+    <string name="graphics_turbulence_music_continuous_summary">音乐播放期间持续显示轻柔的湍流动画</string>
+    <string name="graphics_enable_edit_blur_title">编辑模式模糊</string>
+    <string name="graphics_enable_edit_blur_summary">编辑组件时对背景应用高质量模糊效果</string>
+    <string name="graphics_render_scale_title">渲染分辨率缩放</string>
+    <string name="graphics_render_scale_summary">缩放整个背景的渲染分辨率（数值越低越省电、越流畅）</string>
+    <string name="graphics_weather_scale_title">天气效果分辨率</string>
+    <string name="graphics_weather_scale_summary">缩放雨雪等天气效果的分辨率（数值越低，弱 GPU 上越流畅）</string>
+    <string name="weather_background">动态天气背景</string>
+    <string name="weather_effects_title">天气</string>
+    <string name="enable_weather_effects">启用动态天气效果</string>
+    <string name="manual_weather_control">手动控制天气</string>
+    <string name="weather_intensity">天气强度</string>
+    <string name="settings_saved_music_active">设置已保存。音乐停止后背景将发生变化。</string>
+    <string name="weather_rain">雨</string>
+    <string name="weather_snow">雪</string>
+    <string name="weather_fog">雾</string>
+    <string name="weather_storm">暴风雨</string>
+    <string name="weather_clear">晴</string>
+    <string name="weather_cloudy">多云</string>
+    <string name="weather_auto_current">当前天气（自动）</string>
+    <string name="weather_auto_loading">正在等待数据…</string>
+    <string name="weather_auto_no_data">暂无天气数据</string>
+    <string name="now_playing_placeholder">正在播放：未连接</string>
+    <string name="widget_order">组件顺序</string>
+    <string name="text_gravity">文字对齐</string>
+    <string name="align_start">起始</string>
+    <string name="align_end">末端</string>
+    <string name="send_backward">置于底层</string>
+    <string name="bring_forward">置于顶层</string>
+    <string name="display_settings_title">显示设置</string>
+    <string name="screensaver_settings_title">屏保设置</string>
+    <string name="screensaver_settings_summary">配置 Android 系统屏保</string>
+    <string name="screensaver_settings_not_found">无法打开屏保设置</string>
+    <string name="burn_in_protection_title">防烧屏保护</string>
+    <string name="burn_in_protection_summary">通过定期移动界面元素防止 OLED 屏幕烧屏</string>
+    <string name="system_media_plugin_name">系统媒体</string>
+    <string name="lastfm_plugin_name">Last.fm</string>
+    <string name="deskconnect_plugin_name">DeskConnect</string>
+    <string name="system_media_plugin_description">Android MediaSession</string>
+    <string name="lastfm_plugin_description">Scrobble API</string>
+    <string name="deskconnect_plugin_description">来自配对设备的远程媒体</string>
+    <string name="music_settings_title">音乐设置</string>
+    <string name="permission_required_title">需要权限</string>
+    <string name="permission_notification_explanation">ClockDesk 需要通知访问权限，才能读取 Spotify、YouTube 等应用正在播放的音乐。\n\n请在列表中找到 ClockDesk 并启用。</string>
+    <string name="open_settings">打开设置</string>
+    <string name="permission_already_granted">已授予访问权限</string>
+    <string name="text_alignment">文字对齐</string>
+    <string name="variable_properties_title">可变属性</string>
+    <string name="variable_properties_width">宽度</string>
+    <string name="variable_properties_weight">字重</string>
+    <string name="variable_properties_roundness">圆润度</string>
+    <string name="show_am_pm">显示 AM/PM 标识</string>
+    <string name="update_available_text">有可用更新</string>
+    <string name="new_version_title">有新版本可用</string>
+    <string name="update_description_default">应用有新版本可用。请更新到最新版本以获得最佳体验。</string>
+    <string name="install_action">安装</string>
+    <string name="later_action">稍后</string>
+    <string name="checking_updates">正在检查更新...</string>
+    <string name="show_updates_chip">应用更新插件</string>
+    <string name="show_updates_chip_summary">显示应用更新通知标签</string>
+    <string name="customize_smart_chips">自定义智能标签</string>
+    <string name="chip_stack_overflow_title">溢出时堆叠</string>
+    <string name="chip_stack_overflow_desc">将溢出的标签折叠为可展开的堆叠</string>
+    <string name="chip_stack_badge_format">+%d</string>
+    <string name="edit_background">编辑背景颜色</string>
+    <string name="ignore_collision">检查重叠</string>
+    <string name="music_sources_title">音乐来源</string>
+    <string name="music_sources_summary">排序音乐来源并配置提供者</string>
+    <string name="smart_pixels_title">智能像素</string>
+    <string name="smart_pixels_summary">闲置一段时间后以棋盘格方式调暗像素，省电并保护屏幕（屏幕可能看起来更暗）</string>
+    <string name="burn_in_shift_distance_title">偏移距离</string>
+    <string name="burn_in_shift_distance_summary">界面元素定期移动的最大距离</string>
+    <string name="burn_in_shift_preset_subtle">轻微</string>
+    <string name="burn_in_shift_preset_normal">普通</string>
+    <string name="burn_in_shift_preset_aggressive">强</string>
+    <string name="burn_in_shift_distance_format">%d dp</string>
+    <string name="smart_pixels_intensity_title">智能像素强度</string>
+    <string name="smart_pixels_intensity_summary">闲置时关闭的显示像素百分比</string>
+    <string name="smart_pixels_preset_light">轻度（25%）</string>
+    <string name="smart_pixels_preset_balanced">均衡（50%）</string>
+    <string name="smart_pixels_preset_strong">强（75%）</string>
+    <string name="smart_pixels_loupe_title">OLED 网格（放大 8 倍）</string>
+    <string name="smart_pixels_intensity_format">%d%%</string>
+    <string name="max_width">最大宽度</string>
+    <string name="show_background_progress_chip">背景进度标签</string>
+    <string name="show_background_progress_chip_summary">显示背景图片加载或处理状态的标签</string>
+    <string name="stage_downloading">正在下载壁纸…</string>
+    <string name="stage_loading">正在加载壁纸…</string>
+    <string name="stage_gradient">正在生成渐变…</string>
+    <string name="stage_blurring">正在应用模糊…</string>
+    <string name="stage_blurring_detail">正在应用模糊（%1$d%%）…</string>
+    <string name="stage_colors">正在分析调色板…</string>
+    <string name="stage_theme">正在应用主题…</string>
+    <string name="stage_rendering">正在应用壁纸…</string>
+    <string name="stage_completed">壁纸已应用</string>
+    <string name="stage_gradient_applied">渐变已应用</string>
+    <string name="stage_failed">壁纸加载失败</string>
+    <string name="delete_font_title">删除字体？</string>
+    <string name="delete_font_msg">此自定义字体文件将被永久删除。</string>
+    <string name="delete_background_title">删除背景？</string>
+    <string name="delete_background_msg">此自定义背景将被永久删除。</string>
+    <string name="delete">删除</string>
+    <string name="feature_not_supported">你的 Android 版本不支持此功能</string>
+    <string name="manage_smart_chips">管理智能标签插件</string>
+    <string name="manage_smart_chips_summary">排序并配置智能标签插件</string>
+    <string name="external_plugin_desc">外部插件</string>
+    <string name="error_opening_settings">打开插件设置出错</string>
+
+    <!-- Backup & Restore Strings -->
+    <string name="backup_restore_title">备份与恢复</string>
+    <string name="backup_connected_devices_title">包含已连接设备</string>
+    <string name="backup_connected_devices_summary">在备份中包含配对的 DeskConnect 设备及身份信息</string>
+    <string name="export_settings">备份设置</string>
+    <string name="import_settings">恢复设置</string>
+    <string name="export_success">备份已保存</string>
+    <string name="export_failed">保存备份失败</string>
+    <string name="import_success">设置已恢复，正在重启应用...</string>
+    <string name="import_failed">恢复设置失败</string>
+    <string name="confirm_restore_title">恢复设置？</string>
+    <string name="confirm_restore_message">这将覆盖你当前的设置。完成后应用将重启。</string>
+    <string name="smart_chips_plugins_title">管理智能标签</string>
+    <string name="nav_effects">效果</string>
+
+    <string name="crop_hint">双指缩放 · 拖动移动</string>
+    <string name="crop_reset">重置</string>
+    <string name="crop_button">裁剪</string>
+    <string name="date_time_format_custom">自定义</string>
+    <string name="time_format_pattern_hint">格式（例如 HH:mm:ss）</string>
+    <string name="date_format_pattern_hint">格式（例如 yyyy-MM-dd）</string>
+    <string name="show_media_icon">显示媒体播放器图标</string>
+    <string name="show_media_icon_summary">显示当前媒体播放器的图标</string>
+    <string name="appearance">外观</string>
+    <string name="font">字体</string>
+    <string name="color">颜色</string>
+    <string name="positioning">位置</string>
+    <string name="formats">格式</string>
+    <string name="free_mode_description">组件可自由移动</string>
+    <string name="snap_to_grid_description">对齐到隐形网格</string>
+    <string name="ignore_collision_description">允许组件重叠</string>
+    <string name="show_media_icon_description">显示播放器标志</string>
+    <string name="percent_100">100%</string>
+    <string name="weight_default">400</string>
+    <string name="width_default">100</string>
+    <string name="roundness_default">0</string>
+    <string name="additional_settings">更多设置</string>
+
+    <!-- About screen strings -->
+    <string name="about_title">关于</string>
+    <string name="about_subtitle">应用信息与开源</string>
+    <string name="about_version_format">版本 %1$s</string>
+    <string name="about_version_code_format">%1$s（构建 %2$d）</string>
+    <string name="about_developer_label">开发者</string>
+    <string name="about_developer_value">nx-d1frnt</string>
+    <string name="about_version_label">版本</string>
+    <string name="about_license_label">许可证</string>
+    <string name="about_license_value">MIT License</string>
+    <string name="about_source_label">源代码</string>
+    <string name="about_source_value">github.com/nx-d1frnt/ClockDesk</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_license">许可证</string>
+    <string name="about_github_url">https://github.com/nx-d1frnt/ClockDesk</string>
+    <string name="about_license_url">https://github.com/nx-d1frnt/ClockDesk/blob/master/LICENSE</string>
+    <string name="about_footer">ClockDesk %1$s · 开源</string>
+
+    <!-- Location & Weather Settings -->
+    <string name="location_weather_settings_title">位置与天气</string>
+    <string name="location_weather_settings_subtitle">坐标、日照时间和天气刷新</string>
+    <string name="weather_settings_category_title">天气设置</string>
+    <string name="weather_refresh_interval_title">天气刷新间隔</string>
+    <string name="weather_refresh_interval_summary">获取当前天气数据的频率</string>
+
+    <!-- Settings Categories Subtitles and Titles -->
+    <string name="music_settings_subtitle">音乐来源与专辑封面背景</string>
+    <string name="display_settings_subtitle">防烧屏保护与智能像素</string>
+    <string name="battery_saver_settings_subtitle">触发电量与省电动作</string>
+    <string name="performance_settings_title">性能与图形</string>
+    <string name="performance_settings_subtitle">日志、过渡与图形缩放</string>
+    <string name="smart_chips_settings_subtitle">管理启用的标签与组件</string>
+    <string name="backup_restore_subtitle">导出与恢复设置备份</string>
+    <string name="show_performance_overlay_title">显示性能浮层</string>
+    <string name="show_performance_overlay_summary">在屏幕上显示实时 CPU 与 GPU 渲染统计</string>
+
+    <!-- Smart Chips -->
+    <string name="show_alarm_chip">闹钟标签</string>
+    <string name="show_alarm_chip_summary">显示下一个已设定的闹钟</string>
+    <string name="show_weather_chip">天气标签</string>
+    <string name="show_weather_chip_summary">显示当前温度和天气状况</string>
+    <string name="show_weather_alert_chip">天气预警标签</string>
+    <string name="show_weather_alert_chip_summary">显示天气预警和即将恶化的天气</string>
+    <string name="weather_alert_rain_in_format">%1$d 小时后有雨</string>
+    <string name="weather_alert_snow_in_format">%1$d 小时后有雪</string>
+    <string name="weather_alert_storm_in_format">%1$d 小时后有暴风雨</string>
+    <string name="weather_alert_storm_active">暴风雨警报</string>
+    <string name="weather_alert_high_winds">大风</string>
+    <string name="weather_alert_high_uv">紫外线偏强：%s</string>
+
+    <!-- Weather Alert Settings -->
+    <string name="weather_alert_settings_title">天气预警设置</string>
+    <string name="weather_alert_types_category">预警类型</string>
+    <string name="weather_alert_enable_storms_title">暴风雨警报</string>
+    <string name="weather_alert_enable_storms_summary">当前有雷暴时显示预警</string>
+    <string name="weather_alert_enable_wind_title">大风警报</string>
+    <string name="weather_alert_enable_wind_summary">风速超过阈值时显示预警</string>
+    <string name="weather_alert_enable_worsening_title">天气恶化</string>
+    <string name="weather_alert_enable_worsening_summary">预测未来有雨、雪或暴风雨时显示</string>
+    <string name="weather_alert_enable_uv_title">强紫外线预警</string>
+    <string name="weather_alert_enable_uv_summary">紫外线指数超过阈值时显示预警</string>
+    <string name="weather_alert_thresholds_category">阈值与预报</string>
+    <string name="weather_alert_wind_threshold_title">风速阈值</string>
+    <string name="weather_alert_wind_threshold_summary">触发预警的风速（公里/小时）</string>
+    <string name="weather_alert_uv_threshold_title">紫外线指数阈值</string>
+    <string name="weather_alert_uv_threshold_summary">触发预警的紫外线指数</string>
+    <string name="weather_alert_forecast_hours_title">预报时段</string>
+    <string name="weather_alert_forecast_hours_summary">提前多少小时检查天气恶化</string>
+    <string name="no_location_tap_to_set">未设置位置（点击设置）</string>
+    <string name="location_search_city_prompt">定位权限被拒绝。是否手动输入城市名称？</string>
+
+    <!-- Crash Screen -->
+    <string name="crash_title">ClockDesk 已停止运行</string>
+    <string name="crash_message">发生了意外错误，抱歉给你带来不便。你可以重启应用或查看下方详情。</string>
+    <string name="crash_btn_restart">重启应用</string>
+    <string name="crash_btn_copy">复制日志</string>
+    <string name="crash_btn_details_show">显示详情</string>
+    <string name="crash_btn_details_hide">隐藏详情</string>
+    <string name="crash_log_copied">崩溃日志已复制到剪贴板</string>
+
+    <!-- Brightness Control Settings -->
+    <string name="smart_night_brightness_category">亮度控制</string>
+    <string name="brightness_mode_title">亮度模式</string>
+    <string name="brightness_mode_summary">选择显示器亮度的管理方式</string>
+    <string name="brightness_mode_system">自动（系统）</string>
+    <string name="brightness_mode_smart_night">智能夜间调光</string>
+    <string name="smart_night_min_brightness_title">夜间最低亮度</string>
+    <string name="smart_night_min_brightness_summary">睡前场景调光时偏好的亮度</string>
+    <string name="smart_night_lux_threshold_title">环境光照阈值</string>
+    <string name="smart_night_lux_threshold_summary">低于此环境光（lux）时启用夜间调光</string>
+    <string name="current_light_level_title">当前光照度</string>
+    <string name="current_light_level_summary">环境光传感器的实时读数</string>
+    <string name="light_sensor_unavailable">传感器不可用</string>
+    <string name="light_sensor_measuring">正在测量…</string>
+
+    <!-- Weather Details Dialog -->
+    <string name="weather_dialog_title">天气详情</string>
+    <string name="weather_details_title">当前参数</string>
+    <string name="weather_metric_wind">风速</string>
+    <string name="weather_metric_uv">紫外线指数</string>
+    <string name="weather_metric_precip">降水量</string>
+    <string name="weather_metric_clouds">云量</string>
+    <string name="weather_metric_visibility">能见度</string>
+    <string name="weather_hourly_forecast_title">未来预报</string>
+
+    <!-- Weather Condition Descriptions -->
+    <string name="weather_code_0">晴空</string>
+    <string name="weather_code_1">大致晴朗</string>
+    <string name="weather_code_2">局部多云</string>
+    <string name="weather_code_3">阴天</string>
+    <string name="weather_code_fog">有雾</string>
+    <string name="weather_code_drizzle">毛毛雨</string>
+    <string name="weather_code_freezing_drizzle">冻毛毛雨</string>
+    <string name="weather_code_rain">雨</string>
+    <string name="weather_code_freezing_rain">冻雨</string>
+    <string name="weather_code_snow">降雪</string>
+    <string name="weather_code_snow_grains">雪粒</string>
+    <string name="weather_code_rain_showers">阵雨</string>
+    <string name="weather_code_snow_showers">阵雪</string>
+    <string name="weather_code_thunderstorm">雷暴</string>
+    <string name="weather_code_thunderstorm_hail">雷暴伴冰雹</string>
+    <string name="weather_code_unknown">未知天气</string>
+
+    <!-- City Search Dialog -->
+    <string name="city_search_title">选择位置</string>
+    <string name="city_search_hint">输入城市名称…</string>
+    <string name="city_search_empty_prompt">输入以搜索全球城市</string>
+    <string name="city_search_no_results">未找到匹配的城市</string>
+    <string name="city_search_searching">正在搜索城市…</string>
+    <string name="city_search_network_error">网络连接错误，请检查网络连接。</string>
+
+    <!-- Weather Details Badges -->
+    <string name="weather_mode_badge_auto">GPS 自动</string>
+    <string name="weather_mode_badge_city">城市</string>
+    <string name="weather_mode_badge_coords">坐标</string>
+    <string name="weather_cycle_day">白天</string>
+    <string name="weather_cycle_night">夜晚</string>
+
+    <!-- Units Settings -->
+    <string name="pref_units_category_title">度量单位</string>
+    <string name="pref_temperature_unit_title">温度单位</string>
+    <string name="pref_wind_speed_unit_title">风速单位</string>
+    <string name="pref_precipitation_unit_title">降水单位</string>
+
+    <!-- Custom Color Picker Strings -->
+    <string name="custom_color">自定义颜色</string>
+    <string name="add_color">添加颜色</string>
+    <string name="delete_color_title">删除颜色？</string>
+    <string name="delete_color_msg">此自定义颜色将从已保存的颜色中移除。</string>
+    <string name="color_red">红</string>
+    <string name="color_green">绿</string>
+    <string name="color_blue">蓝</string>
+    <string name="color_hex">HEX</string>
+
+    <!-- Desktop Widgets -->
+    <string name="add_widget">添加组件</string>
+    <string name="remove_widget">移除组件</string>
+    <string name="reset_layout">重置布局</string>
+    <string name="done">完成</string>
+    <string name="widget_clock_title">时钟</string>
+    <string name="widget_clock_desc">主时间显示，可自定义字体和样式</string>
+    <string name="widget_date_title">日期</string>
+    <string name="widget_date_desc">日历日期，可自定义格式和字体排版</string>
+    <string name="widget_media_title">正在播放</string>
+    <string name="widget_media_desc">显示活跃音乐播放器的当前曲目和歌手</string>
+    <string name="widget_smart_chips_title">智能标签</string>
+    <string name="widget_smart_chips_desc">电量、天气、闹钟和通知等情境标签</string>
+    <string name="widget_weather_title">天气</string>
+    <string name="widget_weather_desc">实时温度和天气图标</string>
+    <string name="widget_gallery_title">组件库</string>
+    <string name="widget_gallery_subtitle">选择要添加到桌面的组件</string>
+    <string name="widget_already_added">已添加到桌面</string>
+    <string name="empty_desk_prompt">桌面是空的。点按 + 添加组件。</string>
+    <string name="confirm_reset_layout_title">重置布局？</string>
+    <string name="confirm_reset_layout_msg">这将恢复默认的组件和位置。</string>
+
+    <!-- DeskConnect -->
+    <string name="deskconnect_settings_title">DeskConnect</string>
+    <string name="deskconnect_settings_subtitle">通过 KDE Connect 协议连接手机和电脑</string>
+    <string name="deskconnect_enable_title">启用 DeskConnect</string>
+    <string name="deskconnect_enable_summary">允许附近已配对的设备推送通知、音乐和电量状态</string>
+    <string name="deskconnect_device_name_title">设备名称</string>
+    <string name="deskconnect_device_name_summary">在局域网中向其他设备广播的名称</string>
+    <string name="deskconnect_paired_devices_title">已配对设备</string>
+    <string name="deskconnect_discovered_devices_title">可用设备</string>
+    <string name="deskconnect_no_devices_found">正在同一 Wi-Fi 下搜索设备…</string>
+    <string name="deskconnect_no_paired_devices">暂无已配对设备</string>
+    <string name="deskconnect_pair">配对</string>
+    <string name="deskconnect_unpair">取消配对</string>
+    <string name="deskconnect_refresh">刷新</string>
+    <string name="deskconnect_refreshing">正在搜索设备…</string>
+    <string name="deskconnect_status_connected">已连接</string>
+    <string name="deskconnect_status_paired_offline">已配对（离线）</string>
+    <string name="deskconnect_battery_charging">充电中</string>
+    <string name="deskconnect_pairing_request_title">配对请求</string>
+    <string name="deskconnect_pairing_request_message">设备“%1$s”请求与 ClockDesk 配对。\n校验密钥：%2$s</string>
+    <string name="deskconnect_accept">接受</string>
+    <string name="deskconnect_reject">拒绝</string>
+    <string name="incoming_call">来电</string>
+    <string name="show_companion_battery_title">配对手机电量</string>
+    <string name="show_companion_battery_summary">显示已连接的 DeskConnect 配对设备电量</string>
+
+    <!-- Credits & Open Source Acknowledgments -->
+    <string name="about_credits_title">致谢与鸣谢</string>
+    <string name="about_kde_connect_title">KDE Connect</string>
+    <string name="about_kde_connect_desc">KDE 社区开发的跨设备通信与 MPRIS 协议</string>
+    <string name="about_kde_connect_url">https://kdeconnect.kde.org/</string>
+    <string name="deskconnect_credits_text">DeskConnect 使用了 KDE Connect 项目开发的开源协议。特别感谢 KDE 社区！</string>
+
+    <!-- Notification Smart Chip & Shade -->
+    <string name="show_notifications_chip">通知</string>
+    <string name="show_notifications_chip_summary">显示通知数量和快捷通知面板</string>
+    <string name="notification_shade_title">通知</string>
+    <string name="notification_shade_clear_all">全部清除</string>
+    <string name="no_notifications">没有通知</string>
+    <string name="no_notifications_subtitle">全部已读</string>
+    <string name="notification_time_just_now">刚刚</string>
+
+    <!-- Notification Settings & Chip Settings -->
+    <string name="notifications_settings_title">通知</string>
+    <string name="notifications_settings_subtitle">横幅、来电和智能标签</string>
+    <string name="pref_cat_floating_banners">浮动横幅</string>
+    <string name="desk_notification_popup_title">通知弹窗</string>
+    <string name="desk_notification_popup_summary">收到通知时显示浮动的通知横幅</string>
+    <string name="desk_notification_preview_title">横幅预览</string>
+    <string name="desk_notification_preview_summary">预览浮动通知在桌面上的显示效果</string>
+    <string name="desk_notification_preview_replay">播放动画</string>
+    <string name="desk_notification_preview_sample_app">信息</string>
+    <string name="desk_notification_preview_sample_device">Pixel 9</string>
+    <string name="desk_notification_preview_sample_title">张三</string>
+    <string name="desk_notification_preview_sample_body">嘿！今天下午 4 点还一起去喝咖啡吗？</string>
+    <string name="desk_notification_font_summary">选择字体族或导入自定义字体用于通知</string>
+    <string name="desk_notification_color_summary">自定义通知文字、强调色和卡片背景色</string>
+    <string name="desk_notification_color_mode_text">文字与强调色</string>
+    <string name="desk_notification_color_mode_bg">卡片背景</string>
+    <string name="desk_notification_reset_colors">重置</string>
+    <string name="desk_notification_style_title">横幅样式</string>
+    <string name="desk_notification_style_summary">选择浮动横幅的布局密度</string>
+    <string name="desk_notification_position_title">横幅位置</string>
+    <string name="desk_notification_position_summary">浮动通知在屏幕上的显示位置</string>
+    <string name="desk_notification_scale_title">横幅大小</string>
+    <string name="desk_notification_scale_summary">缩放横幅的整体尺寸和文字</string>
+    <string name="desk_notification_bg_opacity_title">背景不透明度</string>
+    <string name="desk_notification_bg_opacity_summary">调整卡片在时钟桌面上的透明度</string>
+    <string name="desk_notification_monochrome_icon_title">单色应用图标</string>
+    <string name="desk_notification_monochrome_icon_summary">将应用图标着色以匹配通知强调色</string>
+    <string name="desk_notification_show_device_title">显示设备名称</string>
+    <string name="desk_notification_show_device_summary">在应用名称旁显示来源设备名称</string>
+    <string name="desk_notification_show_dismiss_title">显示关闭按钮</string>
+    <string name="desk_notification_show_dismiss_summary">在横幅上显示关闭按钮（滑动关闭始终可用）</string>
+    <string name="desk_notification_duration_title">弹窗时长</string>
+    <string name="desk_notification_duration_summary">横幅在屏幕上停留的秒数</string>
+    <string name="desk_notification_hide_sensitive_title">隐藏敏感内容</string>
+    <string name="desk_notification_hide_sensitive_summary">在浮动横幅上遮蔽消息内容和发送者</string>
+    <string name="notification_hidden_content">新通知</string>
+
+    <string-array name="desk_notification_style_entries">
+        <item>标准卡片</item>
+        <item>紧凑单行胶囊</item>
+        <item>展开详情卡片</item>
+    </string-array>
+
+    <string-array name="desk_notification_position_entries">
+        <item>顶部居中</item>
+        <item>左上</item>
+        <item>右上</item>
+        <item>底部居中</item>
+    </string-array>
+
+    <string name="pref_cat_phone_calls">电话</string>
+    <string name="desk_call_overlay_title">来电浮层</string>
+    <string name="desk_call_overlay_summary">配对设备来电时显示来电卡片</string>
+    <string name="desk_call_missed_notification_title">未接来电通知</string>
+    <string name="desk_call_missed_notification_summary">将未接来电加入通知和智能标签</string>
+    <string name="missed_call">未接来电</string>
+
+    <string name="pref_cat_smart_chip">智能标签</string>
+    <string name="pref_notification_chip_settings_title">智能标签设置</string>
+    <string name="pref_notification_chip_settings_summary">配置标签格式、图标和点击动作</string>
+    <string name="pref_notification_shade_shortcut_title">打开通知面板</string>
+    <string name="pref_notification_shade_shortcut_summary">查看所有活动通知和提醒</string>
+
+    <string name="notification_chip_settings_title">通知标签</string>
+    <string name="notification_chip_behavior_category">行为与交互</string>
+    <string name="notification_chip_display_category">显示与格式</string>
+    <string name="notification_chip_tap_action_title">点击动作</string>
+    <string name="notification_chip_tap_action_summary">点击标签时触发的动作</string>
+    <string name="notification_chip_single_format_title">单条通知格式</string>
+    <string name="notification_chip_single_format_summary">只有一条通知时显示的文字</string>
+    <string name="notification_chip_multi_format_title">多条通知格式</string>
+    <string name="notification_chip_multi_format_summary">有多条通知时显示的文字</string>
+    <string name="notification_chip_use_app_icon_title">使用应用图标</string>
+    <string name="notification_chip_use_app_icon_summary">显示来源应用图标而不是通用铃铛图标</string>
+    <string name="notifications_cleared">通知已清除</string>
+
+    <string-array name="notification_chip_single_format_entries">
+        <item>发送者 / 标题</item>
+        <item>应用名称</item>
+        <item>计数（1）</item>
+    </string-array>
+
+    <string-array name="notification_chip_multi_format_entries">
+        <item>紧凑计数（+N）</item>
+        <item>带标签的计数</item>
+    </string-array>
+
+    <string-array name="notification_chip_tap_action_entries">
+        <item>打开通知面板</item>
+        <item>清除所有通知</item>
+    </string-array>
+
+    <plurals name="notification_count">
+        <item quantity="other">%d 条通知</item>
+    </plurals>
+
+    <!-- Updates Settings -->
+    <string name="updates_settings_title">更新</string>
+    <string name="updates_settings_subtitle">更新通道与版本检查</string>
+    <string name="update_status_category_title">状态</string>
+    <string name="update_current_version_title">已安装版本</string>
+    <string name="update_status_title">更新状态</string>
+    <string name="update_status_up_to_date">应用已是最新版本</string>
+    <string name="update_status_available">有新版本可用：%s</string>
+    <string name="update_status_checking">正在检查更新…</string>
+    <string name="update_status_error">检查更新失败</string>
+    <string name="check_for_updates_title">检查更新</string>
+    <string name="check_for_updates_never">从未检查</string>
+    <string name="check_for_updates_last_checked">上次检查：%s</string>
+    <string name="download_and_install_title">下载更新</string>
+    <string name="download_and_install_summary">打开 GitHub 发布页下载并安装</string>
+    <string name="update_channel_category_title">通道与通知</string>
+    <string name="update_nightly_channel_title">Nightly 通道</string>
+    <string name="update_nightly_channel_summary">接收来自开发分支的自动预发布构建</string>
+    <string name="channel_nightly">Nightly</string>
+    <string name="channel_stable">稳定版</string>
+    <string name="downloading_update_title">正在下载 ClockDesk 更新</string>
+    <string name="downloading_update_progress">正在下载：%1$d%%（%2$s / %3$s）</string>
+    <string name="update_ready_to_install">更新已可安装</string>
+    <string name="install_update_action">安装更新</string>
+    <string name="download_failed">下载失败，点按重试</string>
+    <string name="permission_unknown_apps_required">请允许 ClockDesk 安装应用以继续更新。</string>
+    <string name="ui_monet_from_background_title">从背景提取界面配色</string>
+    <string name="ui_monet_from_background_summary">将取自当前背景或专辑封面的 Monet 配色应用到所有菜单和设置</string>
+    <string name="background_provider_solid_color">纯色</string>
+    <string name="background_provider_solid_color_desc">AMOLED 黑色或自定义颜色</string>
+    <string name="background_provider_gradient">动态渐变</string>
+    <string name="background_provider_gradient_desc">基于太阳的昼夜渐变</string>
+    <string name="background_provider_image">自定义照片</string>
+    <string name="background_provider_image_desc">来自相册的照片</string>
+    <string name="background_plugins_title">背景插件</string>
+    <string name="manage_background_plugins">管理背景插件</string>
+    <string name="manage_background_plugins_summary">配置并选择背景来源</string>
+
+    <!-- Strings extracted for localization -->
+    <string name="crash_logs_title">系统诊断与崩溃日志</string>
+    <string name="weather_cycle_label">昼夜</string>
+    <string name="preview_sample_time">12:45</string>
+    <string name="preview_sample_date">10月11日 周日</string>
+    <string name="toast_widget_overlap">无法放在这里，与其他组件重叠</string>
+    <string name="toast_enable_free_mode">请开启自由拖动后再拖动组件</string>
+    <string name="toast_disable_free_mode_first">无法重排自由移动的组件，请先关闭自由拖动</string>
+    <string name="toast_cannot_open_settings">无法打开设置</string>
+    <string name="deskconnect_pairing_progress">正在配对…</string>
+    <string name="deskconnect_ping_sent">已向 %1$s 发送 Ping</string>
+    <string name="toast_install_error">安装出错：%1$s</string>
+</resources>

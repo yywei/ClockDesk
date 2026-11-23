@@ -255,7 +255,7 @@ class DeskConnectSettingsFragment : Fragment() {
                             when (which) {
                                 0 -> {
                                     deskConnectManager.sendPing(dev.deviceId)
-                                    android.widget.Toast.makeText(context, "Ping sent to ${dev.getDisplayName()}", android.widget.Toast.LENGTH_SHORT).show()
+                                    android.widget.Toast.makeText(context, getString(R.string.deskconnect_ping_sent, dev.getDisplayName()), android.widget.Toast.LENGTH_SHORT).show()
                                 }
                                 1 -> {
                                     deskConnectManager.unpairDevice(dev.deviceId)
@@ -296,7 +296,7 @@ class DeskConnectSettingsFragment : Fragment() {
             btnAction.setOnClickListener {
                 deskConnectManager.requestPair(dev)
                 btnAction.isEnabled = false
-                btnAction.text = "Pairing…"
+                btnAction.text = getString(R.string.deskconnect_pairing_progress)
             }
             UiMonetThemeManager.applyLiveToViewHierarchy(itemView, palette)
             layoutAvailable.addView(itemView)
