@@ -1,20 +1,8 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     kotlin("kapt")
 }
-
-// QWeather credentials come from local.properties (git-ignored), so they never
-// land in the repository. Absent entries simply disable the QWeather backend.
-val localProperties = Properties().apply {
-    val file = rootProject.file("local.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
-}
-
-fun qweatherProp(key: String, fallback: String = ""): String =
-    (localProperties.getProperty(key) ?: fallback).trim()
 
 fun getGitCommitHash(): String {
     return runCatching {
@@ -43,14 +31,6 @@ android {
         versionName = "2.0.0-rc2.1"
         multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        buildConfigField("boolean", "QWEATHER_ENABLED",
-            qweatherProp("qweather.enabled", "false").equals("true", ignoreCase = true).toString())
-        buildConfigField("String", "QWEATHER_HOST", "\"${qweatherProp("qweather.host")}\"")
-        buildConfigField("String", "QWEATHER_KID", "\"${qweatherProp("qweather.kid")}\"")
-        buildConfigField("String", "QWEATHER_ISS", "\"${qweatherProp("qweather.iss")}\"")
-        buildConfigField("String", "QWEATHER_SUB", "\"${qweatherProp("qweather.sub")}\"")
-        buildConfigField("String", "QWEATHER_PRIVATE_KEY", "\"${qweatherProp("qweather.privateKey")}\"")
     }
 
     signingConfigs {

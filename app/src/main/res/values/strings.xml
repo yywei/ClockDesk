@@ -837,4 +837,26 @@
     <string name="smart_pixels_schedule_range_summary">Smart pixels stay off outside this range</string>
     <string name="time_range_start_label">Start</string>
     <string name="time_range_end_label">End</string>
+    <!-- Weather data source -->
+    <string name="weather_provider_category">Weather data source</string>
+    <string name="weather_provider_title">Data source</string>
+    <string name="weather_provider_summary">Which service the app queries for weather</string>
+    <string name="weather_provider_hint">QWeather needs an API Host plus an Ed25519 credential created in the QWeather console. Keys are stored on this device only; restart the app after changing them.</string>
+    <string name="qweather_api_host_title">API Host</string>
+    <string name="qweather_api_host_summary">e.g. abcd1234.re.qweatherapi.com</string>
+    <string name="qweather_iss_title">Developer ID (iss)</string>
+    <string name="qweather_iss_summary">Starts with Q, ten characters</string>
+    <string name="qweather_sub_title">Project ID (sub)</string>
+    <string name="qweather_sub_summary">Project ID from the QWeather console</string>
+    <string name="qweather_kid_title">Credential ID (kid)</string>
+    <string name="qweather_kid_summary">ID of the JWT credential holding your public key</string>
+    <string name="qweather_private_key_title">Ed25519 private key</string>
+    <string name="qweather_private_key_summary_configured">Configured</string>
+    <string name="qweather_private_key_summary_missing">Not configured - tap to paste your PKCS#8 PEM</string>
+    <string name="qweather_test_connection">Test connection</string>
+    <string name="qweather_test_running">Testing…</string>
+    <string name="qweather_test_ok">Connected: %1$s</string>
+    <string name="qweather_test_failed">Failed: %1$s</string>
+    <string name="qweather_incomplete">Fill in host, both IDs, credential ID and the private key first</string>
+    <string name="weather_apply_restart">Apply and restart app</string>
 </resources>

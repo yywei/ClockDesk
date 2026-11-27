@@ -811,4 +811,25 @@
     <string name="smart_pixels_schedule_range_summary">时间段之外不启用智能像素</string>
     <string name="time_range_start_label">开始</string>
     <string name="time_range_end_label">结束</string>
+    <!-- Weather data source -->
+    <string name="weather_provider_category">天气数据源</string>
+    <string name="weather_provider_title">数据源</string>
+    <string name="weather_provider_summary">应用从哪个服务获取天气</string>
+    <string name="weather_provider_hint">和风天气需要 API Host，以及在和风控制台创建的 Ed25519 凭据。密钥仅保存在本机，修改后请重启应用生效。</string>
+    <string name="qweather_api_host_title">API Host</string>
+    <string name="qweather_api_host_summary">例如 abcd1234.re.qweatherapi.com</string>
+    <string name="qweather_iss_title">开发者 ID（iss）</string>
+    <string name="qweather_iss_summary">Q 开头，共 10 位</string>
+    <string name="qweather_sub_title">项目 ID（sub）</string>
+    <string name="qweather_sub_summary">和风控制台里的项目 ID</string>
+    <string name="qweather_kid_title">凭据 ID（kid）</string>
+    <string name="qweather_private_key_title">Ed25519 私钥</string>
+    <string name="qweather_private_key_summary_configured">已配置</string>
+    <string name="qweather_private_key_summary_missing">未配置 - 点按粘贴 PKCS#8 PEM</string>
+    <string name="qweather_test_connection">测试连接</string>
+    <string name="qweather_test_running">正在测试…</string>
+    <string name="qweather_test_ok">连接成功：%1$s</string>
+    <string name="qweather_test_failed">连接失败：%1$s</string>
+    <string name="qweather_incomplete">请先填写 API Host、两个 ID、凭据 ID 和私钥</string>
+    <string name="weather_apply_restart">应用并重启应用</string>
 </resources>

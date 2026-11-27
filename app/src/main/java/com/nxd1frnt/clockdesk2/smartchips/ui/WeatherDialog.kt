@@ -34,7 +34,7 @@ object WeatherDialog {
         val view = LayoutInflater.from(dialogContext).inflate(R.layout.dialog_weather, null, false)
 
         // QWeather's terms require the data source to be shown next to the data.
-        if (WeatherSource.isQWeather) {
+        if (WeatherSource.isQWeather(dialogContext)) {
             (view as? android.widget.ScrollView)?.getChildAt(0)?.let { container ->
                 (container as? LinearLayout)?.addView(TextView(dialogContext).apply {
                     text = dialogContext.getString(R.string.weather_source_attribution)

@@ -3,9 +3,9 @@ package com.nxd1frnt.clockdesk2.daytimegetter
 import android.content.Context
 import com.android.volley.Request
 import com.android.volley.toolbox.JsonObjectRequest
-import com.nxd1frnt.clockdesk2.BuildConfig
 import com.nxd1frnt.clockdesk2.utils.LocationManager
 import com.nxd1frnt.clockdesk2.utils.Logger
+import com.nxd1frnt.clockdesk2.weathergetter.QWeatherCredentials
 import com.nxd1frnt.clockdesk2.weathergetter.QWeatherJwt
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -29,9 +29,10 @@ class QWeatherSunAPI(
     private val prefs = ctx.getSharedPreferences("ClockDeskPrefs", Context.MODE_PRIVATE)
 
     override fun fetch(latitude: Double, longitude: Double, callback: () -> Unit) {
-        val token = QWeatherJwt.tokenOrNull()
-        if (token == null) {
-            Logger.e("QWeatherSun") { "No JWT available, using fallback sun times" }
+        val token = QWeatherJwt.tokenOrNull(ctx)
+        val host = QWeatherCredentials.host(prefs)
+        if (token == null || host.isEmpty()) {
+            Logger.e("QWeatherSun") { "QWeather is not configured, using fallback sun times" }
             setDefault()
             callback()
             return
@@ -54,7 +55,7 @@ class QWeatherSunAPI(
 
         val lon = String.format(Locale.US, "%.2f", longitude)
         val lat = String.format(Locale.US, "%.2f", latitude)
-        val url = "https://${BuildConfig.QWEATHER_HOST}/v7/astronomy/sun" +
+        val url = "https://$host/v7/astronomy/sun" +
                 "?location=$lon,$lat&date=$dateKey"
 
         val request = object : JsonObjectRequest(

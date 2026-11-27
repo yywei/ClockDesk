@@ -69,4 +69,13 @@
         <item>mm</item>
         <item>inch</item>
     </string-array>
+    <string-array name="weather_provider_entries">
+        <item>Open-Meteo (no key needed)</item>
+        <item>QWeather (bring your own key)</item>
+    </string-array>
+
+    <string-array name="weather_provider_values">
+        <item>open_meteo</item>
+        <item>qweather</item>
+    </string-array>
 </resources>

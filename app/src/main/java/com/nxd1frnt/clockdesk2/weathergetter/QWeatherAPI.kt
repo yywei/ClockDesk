@@ -3,7 +3,6 @@ package com.nxd1frnt.clockdesk2.weathergetter
 import android.content.Context
 import com.android.volley.Request
 import com.android.volley.toolbox.JsonObjectRequest
-import com.nxd1frnt.clockdesk2.BuildConfig
 import com.nxd1frnt.clockdesk2.utils.LocationManager
 import com.nxd1frnt.clockdesk2.utils.Logger
 import org.json.JSONObject
@@ -31,16 +30,16 @@ class QWeatherAPI(
     private val prefs = context.getSharedPreferences("ClockDeskPrefs", Context.MODE_PRIVATE)
 
     override fun fetch(latitude: Double, longitude: Double) {
-        val token = QWeatherJwt.tokenOrNull()
-        if (token == null) {
-            Logger.e("QWeatherAPI") { "No JWT available, skipping weather fetch" }
+        val token = QWeatherJwt.tokenOrNull(context)
+        val host = QWeatherCredentials.host(prefs)
+        if (token == null || host.isEmpty()) {
+            Logger.e("QWeatherAPI") { "QWeather is not configured, skipping weather fetch" }
             return
         }
         // The API accepts at most two decimals for coordinates.
         val lat = String.format(Locale.US, "%.2f", latitude)
         val lon = String.format(Locale.US, "%.2f", longitude)
         val lang = if (Locale.getDefault().language == "zh") "zh" else "en"
-        val host = BuildConfig.QWEATHER_HOST
 
         requestQueue.add(
             jsonRequest(

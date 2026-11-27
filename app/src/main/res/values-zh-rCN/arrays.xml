@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="weather_provider_entries">
+        <item>Open-Meteo（免费，无需密钥）</item>
+        <item>和风天气（需自备密钥）</item>
+    </string-array>
+</resources>

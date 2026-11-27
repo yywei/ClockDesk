@@ -19,6 +19,8 @@ import com.nxd1frnt.clockdesk2.ui.settings.components.BaseM3SettingsFragment
 import com.nxd1frnt.clockdesk2.ui.settings.components.SettingsItem
 import com.nxd1frnt.clockdesk2.utils.SettingsBackupManager
 import com.nxd1frnt.clockdesk2.utils.SmartPixelManager
+import com.nxd1frnt.clockdesk2.weathergetter.QWeatherCredentials
+import com.nxd1frnt.clockdesk2.weathergetter.QWeatherJwt
 import com.nxd1frnt.clockdesk2.utils.UpdateManager
 import java.util.Date
 
@@ -134,6 +136,168 @@ class GeneralSettingsFragment : BaseM3SettingsFragment() {
                 defaultValue = "mm"
             )
         }
+
+        category(getString(R.string.weather_provider_category)) {
+            val qweatherSelected = {
+                prefs.getString(QWeatherCredentials.PREF_PROVIDER, QWeatherCredentials.PROVIDER_OPEN_METEO) ==
+                    QWeatherCredentials.PROVIDER_QWEATHER
+            }
+            val keyConfigured = QWeatherCredentials.privateKey(prefs).isNotEmpty()
+
+            choice(
+                key = QWeatherCredentials.PREF_PROVIDER,
+                title = getString(R.string.weather_provider_title),
+                summary = getString(R.string.weather_provider_summary),
+                iconRes = R.drawable.ic_weather_cloudy_clock,
+                entries = resources.getStringArray(R.array.weather_provider_entries),
+                entryValues = resources.getStringArray(R.array.weather_provider_values),
+                defaultValue = QWeatherCredentials.PROVIDER_OPEN_METEO,
+                onSelectionChange = {
+                    scheduleRebuild()
+                    if (it == QWeatherCredentials.PROVIDER_QWEATHER) {
+                        Toast.makeText(context, R.string.weather_provider_hint, Toast.LENGTH_LONG).show()
+                    }
+                }
+            )
+
+            textEdit(
+                key = QWeatherCredentials.PREF_HOST,
+                title = getString(R.string.qweather_api_host_title),
+                summary = getString(R.string.qweather_api_host_summary),
+                dialogTitle = getString(R.string.qweather_api_host_title),
+                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI,
+                isVisible = qweatherSelected
+            )
+
+            textEdit(
+                key = QWeatherCredentials.PREF_ISS,
+                title = getString(R.string.qweather_iss_title),
+                summary = getString(R.string.qweather_iss_summary),
+                dialogTitle = getString(R.string.qweather_iss_title),
+                isVisible = qweatherSelected
+            )
+
+            textEdit(
+                key = QWeatherCredentials.PREF_SUB,
+                title = getString(R.string.qweather_sub_title),
+                summary = getString(R.string.qweather_sub_summary),
+                dialogTitle = getString(R.string.qweather_sub_title),
+                isVisible = qweatherSelected
+            )
+
+            textEdit(
+                key = QWeatherCredentials.PREF_KID,
+                title = getString(R.string.qweather_kid_title),
+                summary = getString(R.string.qweather_kid_summary),
+                dialogTitle = getString(R.string.qweather_kid_title),
+                isVisible = qweatherSelected
+            )
+
+            action(
+                title = getString(R.string.qweather_private_key_title),
+                summary = getString(
+                    if (keyConfigured) R.string.qweather_private_key_summary_configured
+                    else R.string.qweather_private_key_summary_missing
+                ),
+                showChevron = true,
+                isVisible = qweatherSelected
+            ) {
+                showQWeatherKeyDialog()
+            }
+
+            action(
+                title = getString(R.string.qweather_test_connection),
+                iconRes = R.drawable.ic_clock,
+                isVisible = qweatherSelected
+            ) {
+                testQWeatherConnection()
+            }
+
+            action(
+                title = getString(R.string.weather_apply_restart),
+                isVisible = qweatherSelected
+            ) {
+                restartApp()
+            }
+        }
+    }
+
+    /** QWeather private keys are PEM blocks, so this needs a multi-line field. */
+    private fun showQWeatherKeyDialog() {
+        val dialogContext = requireContext()
+        val density = dialogContext.resources.displayMetrics.density
+        val padding = (20 * density).toInt()
+
+        val container = android.widget.LinearLayout(dialogContext).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(padding, padding / 2, padding, padding / 2)
+        }
+        val inputLayout = com.google.android.material.textfield.TextInputLayout(dialogContext).apply {
+            boxBackgroundMode = com.google.android.material.textfield.TextInputLayout.BOX_BACKGROUND_OUTLINE
+            hint = getString(R.string.qweather_private_key_title)
+        }
+        val editText = com.google.android.material.textfield.TextInputEditText(dialogContext).apply {
+            setText(QWeatherCredentials.privateKey(prefs))
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+            setSingleLine(false)
+            minLines = 4
+            gravity = android.view.Gravity.TOP or android.view.Gravity.START
+        }
+        inputLayout.addView(editText)
+        container.addView(inputLayout)
+
+        MaterialAlertDialogBuilder(dialogContext, R.style.ClockDesk_Dialog_Theme)
+            .setTitle(R.string.qweather_private_key_title)
+            .setView(container)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                prefs.edit()
+                    .putString(QWeatherCredentials.PREF_PRIVATE_KEY, editText.text?.toString().orEmpty().trim())
+                    .apply()
+                QWeatherJwt.invalidate()
+                scheduleRebuild()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun testQWeatherConnection() {
+        if (!QWeatherCredentials.isConfigured(prefs)) {
+            Toast.makeText(context, R.string.qweather_incomplete, Toast.LENGTH_LONG).show()
+            return
+        }
+        val token = QWeatherJwt.tokenOrNull(requireContext())
+        if (token == null) {
+            Toast.makeText(context, getString(R.string.qweather_test_failed, "JWT"), Toast.LENGTH_LONG).show()
+            return
+        }
+        val url = "https://${QWeatherCredentials.host(prefs)}/weather/v1/current/39.92/116.41"
+        val request = object : com.android.volley.toolbox.JsonObjectRequest(
+            com.android.volley.Request.Method.GET, url, null,
+            { response ->
+                val condition = response.optJSONObject("condition")?.optString("text").orEmpty()
+                val temp = response.optJSONObject("temperature")?.optDouble("value", Double.NaN)
+                val detail = if (temp == null || temp.isNaN()) condition else "$condition ${temp}°C"
+                Toast.makeText(context, getString(R.string.qweather_test_ok, detail), Toast.LENGTH_LONG).show()
+            },
+            { error ->
+                Toast.makeText(
+                    context,
+                    getString(R.string.qweather_test_failed, error.message ?: "HTTP"),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        ) {
+            override fun getHeaders(): MutableMap<String, String> =
+                mutableMapOf("Authorization" to "Bearer $token")
+        }
+        com.nxd1frnt.clockdesk2.network.NetworkManager.getRequestQueue(requireContext()).add(request)
+    }
+
+    private fun restartApp() {
+        val intent = requireContext().packageManager.getLaunchIntentForPackage(requireContext().packageName)
+        intent?.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(intent)
+        Runtime.getRuntime().exit(0)
     }
 }
 
