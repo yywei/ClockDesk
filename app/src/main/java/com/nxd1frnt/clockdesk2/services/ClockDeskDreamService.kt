@@ -27,6 +27,7 @@ import com.nxd1frnt.clockdesk2.R
 import com.nxd1frnt.clockdesk2.background.BackgroundManager
 import com.nxd1frnt.clockdesk2.background.BlurTransformation
 import com.nxd1frnt.clockdesk2.background.GradientManager
+import com.nxd1frnt.clockdesk2.daytimegetter.DayTimeGetter
 import com.nxd1frnt.clockdesk2.daytimegetter.SunriseAPI
 import com.nxd1frnt.clockdesk2.music.MusicPluginManager
 import com.nxd1frnt.clockdesk2.music.PluginState
@@ -45,6 +46,8 @@ import com.nxd1frnt.clockdesk2.utils.LocationManager
 import com.nxd1frnt.clockdesk2.utils.PowerSaveObserver
 import com.nxd1frnt.clockdesk2.utils.PowerStateManager
 import com.nxd1frnt.clockdesk2.weathergetter.OpenMeteoAPI
+import com.nxd1frnt.clockdesk2.weathergetter.WeatherGetter
+import com.nxd1frnt.clockdesk2.weathergetter.WeatherSource
 import java.util.Calendar
 import java.util.Date
 
@@ -71,14 +74,14 @@ class ClockDeskDreamService : DreamService(), PowerSaveObserver {
     // region Managers
     private lateinit var clockManager: ClockManager
     private lateinit var fontManager: FontManager
-    private lateinit var weatherGetter: OpenMeteoAPI
+    private lateinit var weatherGetter: WeatherGetter
     private lateinit var backgroundManager: BackgroundManager
     private lateinit var gradientManager: GradientManager
     private lateinit var smartChipManager: SmartChipManager
     private lateinit var burnInProtectionManager: BurnInProtectionManager
     private lateinit var widgetMover: WidgetMover
     private lateinit var locationManager: LocationManager
-    private lateinit var dayTimeGetter: SunriseAPI
+    private lateinit var dayTimeGetter: DayTimeGetter
     private lateinit var powerStateManager: PowerStateManager
     private var musicManager: MusicPluginManager? = null
     // endregion
@@ -323,10 +326,10 @@ class ClockDeskDreamService : DreamService(), PowerSaveObserver {
 
         backgroundManager = BackgroundManager(this)
         locationManager = LocationManager(this, 101)
-        dayTimeGetter = SunriseAPI(this, locationManager)
+        dayTimeGetter = WeatherSource.dayTimeGetter(this, locationManager)
 
         // Weather — full callback matching MainActivity
-        weatherGetter = OpenMeteoAPI(this, locationManager) {
+        weatherGetter = WeatherSource.weatherGetter(this, locationManager, { dayTimeGetter.isDay() }) {
             if (weatherGetter.temperature != null) {
                 weatherText.text = "${weatherGetter.temperature}°C"
             }

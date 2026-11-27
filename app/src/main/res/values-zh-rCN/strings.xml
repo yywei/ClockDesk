@@ -800,4 +800,7 @@
     <string name="date_preview_hero_month">10月</string>
     <string name="date_preview_badge_month">10月</string>
     <string name="date_preview_badge_day">4</string>
+
+    <!-- Weather data attribution (required by QWeather terms) -->
+    <string name="weather_source_attribution">天气数据来源：和风天气</string>
 </resources>

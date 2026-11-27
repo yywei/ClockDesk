@@ -12,6 +12,7 @@ import android.widget.TextView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.nxd1frnt.clockdesk2.R
 import com.nxd1frnt.clockdesk2.weathergetter.WeatherGetter
+import com.nxd1frnt.clockdesk2.weathergetter.WeatherSource
 import com.nxd1frnt.clockdesk2.weathergetter.getUvIndexDescription
 import com.nxd1frnt.clockdesk2.weathergetter.getWeatherConditionDescription
 import com.nxd1frnt.clockdesk2.weathergetter.getWeatherIconRes
@@ -31,6 +32,26 @@ object WeatherDialog {
         val dialogContext = UiMonetThemeManager.wrapContext(targetContext)
 
         val view = LayoutInflater.from(dialogContext).inflate(R.layout.dialog_weather, null, false)
+
+        // QWeather's terms require the data source to be shown next to the data.
+        if (WeatherSource.isQWeather) {
+            (view as? android.widget.ScrollView)?.getChildAt(0)?.let { container ->
+                (container as? LinearLayout)?.addView(TextView(dialogContext).apply {
+                    text = dialogContext.getString(R.string.weather_source_attribution)
+                    textSize = 10f
+                    gravity = android.view.Gravity.END
+                    setTextColor(com.google.android.material.color.MaterialColors.getColor(
+                        view, com.google.android.material.R.attr.colorOutline
+                    ))
+                    val lp = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    )
+                    lp.topMargin = (8 * dialogContext.resources.displayMetrics.density).toInt()
+                    layoutParams = lp
+                })
+            }
+        }
 
         val locationText = view.findViewById<TextView>(R.id.dialog_location_text)
         val modeBadge = view.findViewById<TextView>(R.id.dialog_location_mode_badge)

@@ -98,6 +98,7 @@ import com.nxd1frnt.clockdesk2.utils.UiMonetThemeManager
 import com.nxd1frnt.clockdesk2.utils.calculateWeatherIntensity
 import com.nxd1frnt.clockdesk2.utils.getWeatherMatrix
 import com.nxd1frnt.clockdesk2.weathergetter.OpenMeteoAPI
+import com.nxd1frnt.clockdesk2.weathergetter.WeatherSource
 import com.nxd1frnt.clockdesk2.weathergetter.WeatherGetter
 import com.nxd1frnt.clockdesk2.widgets.DesktopWidgetManager
 import com.nxd1frnt.clockdesk2.widgets.DesktopWidgetType
@@ -503,9 +504,9 @@ class MainActivity : AppCompatActivity(), PowerSaveObserver, DesktopWidgetHost {
 
         backgroundManager = BackgroundManager(this)
         locationManager = LocationManager(this, permissionRequestCode)
-        dayTimeGetter = SunriseAPI(this, locationManager)
+        dayTimeGetter = WeatherSource.dayTimeGetter(this, locationManager)
 
-        weatherGetter = OpenMeteoAPI(this, locationManager) {
+        weatherGetter = WeatherSource.weatherGetter(this, locationManager, { dayTimeGetter.isDay() }) {
             runOnUiThread {
                 val code = weatherGetter.weatherCode ?: 0
                 val wind = weatherGetter.windSpeed ?: 0.0

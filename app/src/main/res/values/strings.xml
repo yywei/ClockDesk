@@ -826,4 +826,7 @@
     <string name="date_preview_hero_month">OCT</string>
     <string name="date_preview_badge_month">OCT</string>
     <string name="date_preview_badge_day">4</string>
+
+    <!-- Weather data attribution (required by QWeather terms) -->
+    <string name="weather_source_attribution">Weather data by QWeather</string>
 </resources>
