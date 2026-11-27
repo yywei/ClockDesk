@@ -18,6 +18,7 @@ import com.nxd1frnt.clockdesk2.ui.dialog.CitySearchDialog
 import com.nxd1frnt.clockdesk2.ui.settings.components.BaseM3SettingsFragment
 import com.nxd1frnt.clockdesk2.ui.settings.components.SettingsItem
 import com.nxd1frnt.clockdesk2.utils.SettingsBackupManager
+import com.nxd1frnt.clockdesk2.utils.SmartPixelManager
 import com.nxd1frnt.clockdesk2.utils.UpdateManager
 import java.util.Date
 
@@ -240,6 +241,28 @@ class DisplaySettingsFragment : BaseM3SettingsFragment() {
             smartPixelsPreview(
                 isVisible = { prefs.getBoolean("smart_pixels_enabled", false) }
             )
+
+            switch(
+                key = SmartPixelManager.PREF_KEY_SCHEDULE_ENABLED,
+                title = getString(R.string.smart_pixels_schedule_title),
+                summary = getString(R.string.smart_pixels_schedule_summary),
+                iconRes = R.drawable.ic_clock,
+                isVisible = { prefs.getBoolean("smart_pixels_enabled", false) },
+                onCheckedChange = { scheduleRebuild() }
+            )
+
+            action(
+                title = getString(R.string.smart_pixels_schedule_range_title),
+                summary = getString(R.string.smart_pixels_schedule_range_summary),
+                statusText = formatSmartPixelRange(),
+                showChevron = true,
+                iconRes = R.drawable.ic_timelapse,
+                isVisible = {
+                    prefs.getBoolean("smart_pixels_enabled", false) &&
+                        prefs.getBoolean(SmartPixelManager.PREF_KEY_SCHEDULE_ENABLED, false)
+                },
+                onClick = { showSmartPixelRangeDialog() }
+            )
         }
 
         category(getString(R.string.smart_night_brightness_category)) {
@@ -284,6 +307,38 @@ class DisplaySettingsFragment : BaseM3SettingsFragment() {
                 hasSensor = hasLightSensor
             )
         }
+    }
+
+    private fun formatSmartPixelRange(): String {
+        val start = prefs.getInt(SmartPixelManager.PREF_KEY_SCHEDULE_START, SmartPixelManager.DEFAULT_SCHEDULE_START)
+        val end = prefs.getInt(SmartPixelManager.PREF_KEY_SCHEDULE_END, SmartPixelManager.DEFAULT_SCHEDULE_END)
+        return String.format(java.util.Locale.US, "%02d:%02d – %02d:%02d", start / 60, start % 60, end / 60, end % 60)
+    }
+
+    private fun showSmartPixelRangeDialog() {
+        val start = prefs.getInt(SmartPixelManager.PREF_KEY_SCHEDULE_START, SmartPixelManager.DEFAULT_SCHEDULE_START)
+        pickSmartPixelTime(R.string.time_range_start_label, start) { pickedStart ->
+            prefs.edit().putInt(SmartPixelManager.PREF_KEY_SCHEDULE_START, pickedStart).apply()
+            val end = prefs.getInt(SmartPixelManager.PREF_KEY_SCHEDULE_END, SmartPixelManager.DEFAULT_SCHEDULE_END)
+            pickSmartPixelTime(R.string.time_range_end_label, end) { pickedEnd ->
+                prefs.edit().putInt(SmartPixelManager.PREF_KEY_SCHEDULE_END, pickedEnd).apply()
+                scheduleRebuild()
+            }
+        }
+    }
+
+    /** Landscape dialogs are short, so the two ends are picked one after another. */
+    private fun pickSmartPixelTime(titleRes: Int, minutesOfDay: Int, onPicked: (Int) -> Unit) {
+        val picker = com.google.android.material.timepicker.MaterialTimePicker.Builder()
+            .setTimeFormat(com.google.android.material.timepicker.TimeFormat.CLOCK_24H)
+            .setHour(minutesOfDay / 60)
+            .setMinute(minutesOfDay % 60)
+            .setTitleText(titleRes)
+            .build()
+        picker.addOnPositiveButtonClickListener {
+            onPicked(picker.hour * 60 + picker.minute)
+        }
+        picker.show(parentFragmentManager, "smart_pixels_time_picker")
     }
 }
 

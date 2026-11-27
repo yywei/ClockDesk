@@ -803,4 +803,12 @@
 
     <!-- Weather data attribution (required by QWeather terms) -->
     <string name="weather_source_attribution">天气数据来源：和风天气</string>
+
+    <!-- Smart pixels schedule -->
+    <string name="smart_pixels_schedule_title">按时间段开启</string>
+    <string name="smart_pixels_schedule_summary">仅在设定时间段内启用智能像素</string>
+    <string name="smart_pixels_schedule_range_title">生效时间段</string>
+    <string name="smart_pixels_schedule_range_summary">时间段之外不启用智能像素</string>
+    <string name="time_range_start_label">开始</string>
+    <string name="time_range_end_label">结束</string>
 </resources>

@@ -829,4 +829,12 @@
 
     <!-- Weather data attribution (required by QWeather terms) -->
     <string name="weather_source_attribution">Weather data by QWeather</string>
+
+    <!-- Smart pixels schedule -->
+    <string name="smart_pixels_schedule_title">Only during a time range</string>
+    <string name="smart_pixels_schedule_summary">Enable smart pixels only inside the chosen hours</string>
+    <string name="smart_pixels_schedule_range_title">Active hours</string>
+    <string name="smart_pixels_schedule_range_summary">Smart pixels stay off outside this range</string>
+    <string name="time_range_start_label">Start</string>
+    <string name="time_range_end_label">End</string>
 </resources>
