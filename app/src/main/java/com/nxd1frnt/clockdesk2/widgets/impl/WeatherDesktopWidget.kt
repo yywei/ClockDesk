@@ -4,7 +4,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.nxd1frnt.clockdesk2.R
-import com.nxd1frnt.clockdesk2.weathergetter.celsiusToFahrenheit
+import com.nxd1frnt.clockdesk2.weathergetter.WeatherGetter
 import com.nxd1frnt.clockdesk2.weathergetter.getWeatherIconRes
 import com.nxd1frnt.clockdesk2.widgets.DesktopWidgetDefinition
 import com.nxd1frnt.clockdesk2.widgets.WidgetInstance
@@ -28,25 +28,27 @@ class WeatherDesktopWidget(
         super.bindView(view)
         weatherTextView = view.findViewById(R.id.weather_text)
         weatherIconView = view.findViewById(R.id.weather_icon)
+        // Paint the last known reading immediately instead of the 0°C template.
+        WeatherGetter.cachedTemperature?.let {
+            updateWeather(it, WeatherGetter.cachedWeatherCode ?: 0, WeatherGetter.cachedIsDay ?: true)
+        }
     }
 
-    fun updateWeather(temperatureCelsius: Double?, weatherCode: Int, isDay: Boolean) {
+    /**
+     * [temperature] arrives already converted into the user's unit by the active
+     * weather source, so only the suffix has to be chosen here.
+     */
+    fun updateWeather(temperature: Double?, weatherCode: Int, isDay: Boolean) {
         val textView = weatherTextView ?: return
         val iconView = weatherIconView ?: return
 
-        if (temperatureCelsius != null) {
+        if (temperature != null) {
             val prefs = host.getPreferences()
-            val tempUnit = prefs.getString("temp_unit", "C") ?: "C"
-            val displayTemp = if (tempUnit == "F") {
-                celsiusToFahrenheit(temperatureCelsius)
-            } else {
-                temperatureCelsius
-            }
-            textView.text = "${displayTemp.roundToInt()}°$tempUnit"
+            val unit = if (prefs.getString("temperature_unit", "celsius") == "fahrenheit") "F" else "C"
+            textView.text = "${temperature.roundToInt()}°$unit"
         }
 
-        val iconRes = getWeatherIconRes(weatherCode, isDay)
-        iconView.setImageResource(iconRes)
+        iconView.setImageResource(getWeatherIconRes(weatherCode, isDay))
     }
 
     override fun onDestroy() {

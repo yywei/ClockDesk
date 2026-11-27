@@ -529,6 +529,13 @@ class MainActivity : AppCompatActivity(), PowerSaveObserver, DesktopWidgetHost {
                 if (hasCustomImageBackground) {
                     updateBackgroundFilters()
                 }
+
+                // The weather desktop widget is a separate view from the chips and
+                // used to never be fed data (it stayed on its 0°C template).
+                if (::desktopWidgetManager.isInitialized) {
+                    desktopWidgetManager.getController<com.nxd1frnt.clockdesk2.widgets.impl.WeatherDesktopWidget>()
+                        ?.updateWeather(weatherGetter.temperature, code, dayTimeGetter.isDay())
+                }
             }
         }
 
