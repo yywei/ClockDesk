@@ -315,30 +315,33 @@ class DisplaySettingsFragment : BaseM3SettingsFragment() {
         return String.format(java.util.Locale.US, "%02d:%02d – %02d:%02d", start / 60, start % 60, end / 60, end % 60)
     }
 
+    /** Both ends are picked at once with spinner wheels, side by side to fit landscape. */
     private fun showSmartPixelRangeDialog() {
+        val view = layoutInflater.inflate(R.layout.dialog_time_range, null)
+        val startPicker = view.findViewById<android.widget.TimePicker>(R.id.time_range_start)
+        val endPicker = view.findViewById<android.widget.TimePicker>(R.id.time_range_end)
+        startPicker.setIs24HourView(true)
+        endPicker.setIs24HourView(true)
+
         val start = prefs.getInt(SmartPixelManager.PREF_KEY_SCHEDULE_START, SmartPixelManager.DEFAULT_SCHEDULE_START)
-        pickSmartPixelTime(R.string.time_range_start_label, start) { pickedStart ->
-            prefs.edit().putInt(SmartPixelManager.PREF_KEY_SCHEDULE_START, pickedStart).apply()
-            val end = prefs.getInt(SmartPixelManager.PREF_KEY_SCHEDULE_END, SmartPixelManager.DEFAULT_SCHEDULE_END)
-            pickSmartPixelTime(R.string.time_range_end_label, end) { pickedEnd ->
-                prefs.edit().putInt(SmartPixelManager.PREF_KEY_SCHEDULE_END, pickedEnd).apply()
+        val end = prefs.getInt(SmartPixelManager.PREF_KEY_SCHEDULE_END, SmartPixelManager.DEFAULT_SCHEDULE_END)
+        startPicker.hour = start / 60
+        startPicker.minute = start % 60
+        endPicker.hour = end / 60
+        endPicker.minute = end % 60
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.smart_pixels_schedule_range_title)
+            .setView(view)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                prefs.edit()
+                    .putInt(SmartPixelManager.PREF_KEY_SCHEDULE_START, startPicker.hour * 60 + startPicker.minute)
+                    .putInt(SmartPixelManager.PREF_KEY_SCHEDULE_END, endPicker.hour * 60 + endPicker.minute)
+                    .apply()
                 scheduleRebuild()
             }
-        }
-    }
-
-    /** Landscape dialogs are short, so the two ends are picked one after another. */
-    private fun pickSmartPixelTime(titleRes: Int, minutesOfDay: Int, onPicked: (Int) -> Unit) {
-        val picker = com.google.android.material.timepicker.MaterialTimePicker.Builder()
-            .setTimeFormat(com.google.android.material.timepicker.TimeFormat.CLOCK_24H)
-            .setHour(minutesOfDay / 60)
-            .setMinute(minutesOfDay % 60)
-            .setTitleText(titleRes)
-            .build()
-        picker.addOnPositiveButtonClickListener {
-            onPicked(picker.hour * 60 + picker.minute)
-        }
-        picker.show(parentFragmentManager, "smart_pixels_time_picker")
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 }
 

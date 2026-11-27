@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="8dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/time_range_start_label"
+            android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+        <TimePicker
+            android:id="@+id/time_range_start"
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:timePickerMode="spinner"
+            android:calendarViewShown="false" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/time_range_end_label"
+            android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+        <TimePicker
+            android:id="@+id/time_range_end"
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:timePickerMode="spinner"
+            android:calendarViewShown="false" />
+    </LinearLayout>
+
+</LinearLayout>
