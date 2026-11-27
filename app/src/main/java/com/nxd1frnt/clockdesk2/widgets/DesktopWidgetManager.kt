@@ -33,10 +33,70 @@ class DesktopWidgetManager(
     @PublishedApi
     internal val activeControllers = mutableMapOf<String, DesktopWidgetController>()
 
+    private companion object {
+        const val KEY_ACTIVE_WIDGETS = "active_widgets_json"
+        const val KEY_DEFAULT_LAYOUT = "default_layout_json"
+        const val KEY_DEFAULT_POSITIONS = "default_positions_json"
+    }
+
     var onWidgetsChanged: (() -> Unit)? = null
 
     init {
         loadLayout()
+        ensureDefaultLayoutCaptured()
+    }
+
+    /**
+     * Remembers whatever layout this build saw on its first run, so "Reset layout"
+     * restores the user's own arrangement instead of the hard-coded
+     * media/date/time/chips stack.
+     */
+    private fun ensureDefaultLayoutCaptured() {
+        if (prefs.contains(KEY_DEFAULT_LAYOUT) && prefs.contains(KEY_DEFAULT_POSITIONS)) return
+        val layout = prefs.getString(KEY_ACTIVE_WIDGETS, null) ?: return
+        prefs.edit()
+            .putString(KEY_DEFAULT_LAYOUT, layout)
+            .putString(KEY_DEFAULT_POSITIONS, encodePreferenceMap(legacyPrefs))
+            .apply()
+        Logger.d(TAG) { "Captured current layout as the default" }
+    }
+
+    /**
+     * Preference values are stored with an explicit type tag: a float such as
+     * 0.0 would otherwise be written as the integer 0 by JSON and restored with
+     * putInt(), which makes later getFloat() calls throw ClassCastException.
+     */
+    private fun encodePreferenceMap(source: SharedPreferences): String {
+        val json = JSONObject()
+        source.all.forEach { (key, value) ->
+            val entry = JSONObject()
+            when (value) {
+                is Boolean -> { entry.put("t", "b"); entry.put("v", value) }
+                is Int -> { entry.put("t", "i"); entry.put("v", value) }
+                is Long -> { entry.put("t", "l"); entry.put("v", value) }
+                is Float -> { entry.put("t", "f"); entry.put("v", value.toDouble()) }
+                is String -> { entry.put("t", "s"); entry.put("v", value) }
+                else -> return@forEach
+            }
+            json.put(key, entry)
+        }
+        return json.toString()
+    }
+
+    private fun applyPreferenceSnapshot(target: SharedPreferences, snapshot: String) {
+        val json = JSONObject(snapshot)
+        val editor = target.edit().clear()
+        for (key in json.keys()) {
+            val entry = json.getJSONObject(key)
+            when (entry.getString("t")) {
+                "b" -> editor.putBoolean(key, entry.getBoolean("v"))
+                "i" -> editor.putInt(key, entry.getInt("v"))
+                "l" -> editor.putLong(key, entry.getLong("v"))
+                "f" -> editor.putFloat(key, entry.getDouble("v").toFloat())
+                "s" -> editor.putString(key, entry.getString("v"))
+            }
+        }
+        editor.apply()
     }
 
     fun getActiveInstances(): List<WidgetInstance> = activeInstances.toList()
@@ -330,12 +390,26 @@ class DesktopWidgetManager(
     fun resetToDefaults() {
         activeControllers.values.forEach { it.onDestroy() }
         activeControllers.clear()
-        legacyPrefs.edit()
-            .putInt("lastfm_layout_order_index", 0)
-            .putInt("date_text_order_index", 1)
-            .putInt("time_text_order_index", 2)
-            .apply()
-        migrateOrInitDefaults()
+
+        val defaultLayout = prefs.getString(KEY_DEFAULT_LAYOUT, null)
+        val defaultPositions = prefs.getString(KEY_DEFAULT_POSITIONS, null)
+        if (defaultLayout != null && defaultPositions != null) {
+            // Restore the arrangement captured when this build first ran.
+            applyPreferenceSnapshot(legacyPrefs, defaultPositions)
+            prefs.edit()
+                .putString(KEY_ACTIVE_WIDGETS, defaultLayout)
+                .putBoolean("has_configured_desktop", true)
+                .apply()
+            loadLayout()
+            saveLayout()
+        } else {
+            legacyPrefs.edit()
+                .putInt("lastfm_layout_order_index", 0)
+                .putInt("date_text_order_index", 1)
+                .putInt("time_text_order_index", 2)
+                .apply()
+            migrateOrInitDefaults()
+        }
         onWidgetsChanged?.invoke()
     }
 }
