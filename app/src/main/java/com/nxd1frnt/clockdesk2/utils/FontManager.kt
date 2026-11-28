@@ -79,6 +79,7 @@ class FontManager(
         R.id.time_text to "time",
         R.id.date_text to "date",
         R.id.lastfm_layout to "lastfm",
+        R.id.weather_layout to "weather",
         R.id.smart_chip_container to "chips"
     )
 
@@ -430,6 +431,7 @@ class FontManager(
             R.id.time_text -> 128f
             R.id.date_text -> 38f
             R.id.lastfm_layout -> 19f
+            R.id.weather_layout -> 24f
             R.id.smart_chip_container -> 14f
             else -> 24f
         }
@@ -437,6 +439,7 @@ class FontManager(
             R.id.time_text -> 700 //Time is bold
             R.id.date_text -> 500 // Date is medium
             R.id.lastfm_layout -> 400 // LastFM is regular
+            R.id.weather_layout -> 400 // Weather is regular
             R.id.smart_chip_container -> 400 // Chips are regular
             else -> 400
         }
@@ -766,6 +769,14 @@ class FontManager(
             R.id.date_text -> {
                 applyStyleToTextView(dateText, settings, typeface, finalColor, colorOnly)
                 applyDateStyleToDateView()
+            }
+            R.id.weather_layout -> {
+                applyStyleToTextView(weatherText, settings, typeface, finalColor, colorOnly)
+                // Condition icons are multi-coloured on purpose, so only alpha is
+                // propagated instead of tinting them with the text colour.
+                if (!colorOnly) {
+                    weatherIcon.alpha = settings.alpha
+                }
             }
             R.id.lastfm_layout -> {
                 applyStyleToTextView(lastfmText, settings, typeface, finalColor, colorOnly)
