@@ -203,61 +203,27 @@ class DesktopWidgetManager(
         Logger.d(TAG) { "Initializing default desktop widgets..." }
         activeInstances.clear()
 
-        // 1. Media (Top, orderIndex 0)
-        activeInstances.add(
-            WidgetInstance(
-                instanceId = "widget_media_main",
-                type = DesktopWidgetType.MEDIA,
-                orderIndex = legacyPrefs.getInt("lastfm_layout_order_index", 0),
-                isFreeMode = legacyPrefs.getBoolean("lastfm_layout_individual_free_mode", false),
-                posX = legacyPrefs.getFloat("lastfm_layout_x", 0f),
-                posY = legacyPrefs.getFloat("lastfm_layout_y", 0f),
-                alignH = legacyPrefs.getInt("lastfm_layout_align_h", 1),
-                alignV = legacyPrefs.getInt("lastfm_layout_align_v", 2),
-                internalGravity = legacyPrefs.getInt("lastfm_layout_internal_gravity", 1)
-            )
-        )
+        // This fork ships the layout captured on the reference device (weather
+        // top-left, clock on the left, date bottom-right) instead of the old
+        // media/date/time/chips stack.
+        val positions = legacyPrefs.edit()
+        DefaultDesktopLayout.POSITIONS.forEach { (key, value) ->
+            when (value) {
+                is Boolean -> positions.putBoolean(key, value)
+                is Int -> positions.putInt(key, value)
+                is Float -> positions.putFloat(key, value)
+                is String -> positions.putString(key, value)
+            }
+        }
+        positions.apply()
 
-        // 2. Date (Middle, orderIndex 1)
-        activeInstances.add(
-            WidgetInstance(
-                instanceId = "widget_date_main",
-                type = DesktopWidgetType.DATE,
-                orderIndex = legacyPrefs.getInt("date_text_order_index", 1),
-                isFreeMode = legacyPrefs.getBoolean("date_text_individual_free_mode", false),
-                posX = legacyPrefs.getFloat("date_text_x", 0f),
-                posY = legacyPrefs.getFloat("date_text_y", 0f),
-                alignH = legacyPrefs.getInt("date_text_align_h", 1),
-                alignV = legacyPrefs.getInt("date_text_align_v", 2),
-                internalGravity = legacyPrefs.getInt("date_text_internal_gravity", 1)
-            )
-        )
+        prefs.edit()
+            .putString(KEY_ACTIVE_WIDGETS, DefaultDesktopLayout.INSTANCES_JSON)
+            .putBoolean("has_configured_desktop", true)
+            .apply()
 
-        // 3. Time (Bottom, orderIndex 2)
-        activeInstances.add(
-            WidgetInstance(
-                instanceId = "widget_time_main",
-                type = DesktopWidgetType.TIME,
-                orderIndex = legacyPrefs.getInt("time_text_order_index", 2),
-                isFreeMode = legacyPrefs.getBoolean("time_text_individual_free_mode", false),
-                posX = legacyPrefs.getFloat("time_text_x", 0f),
-                posY = legacyPrefs.getFloat("time_text_y", 0f),
-                alignH = legacyPrefs.getInt("time_text_align_h", 1),
-                alignV = legacyPrefs.getInt("time_text_align_v", 2),
-                internalGravity = legacyPrefs.getInt("time_text_internal_gravity", 1)
-            )
-        )
-
-        // 4. Smart Chips
-        activeInstances.add(
-            WidgetInstance(
-                instanceId = "widget_chips_main",
-                type = DesktopWidgetType.SMART_CHIPS,
-                orderIndex = 3,
-                isFreeMode = false
-            )
-        )
-
+        // Re-read what was just written so the in-memory instances match prefs.
+        loadLayout()
         saveLayout()
     }
 
